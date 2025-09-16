@@ -1,8 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Leaf, Heart, Star } from "lucide-react";
+import { useLocation } from "wouter";
 import greenhouseImage from "@assets/generated_images/Greenhouse_interior_hero_image_99425e7f.png";
 
 export default function Hero() {
+  const [, setLocation] = useLocation();
+
   return (
     <section 
       className="relative h-[600px] flex items-center justify-center text-center bg-cover bg-center"
@@ -37,7 +40,7 @@ export default function Hero() {
               variant="default"
               className="bg-primary text-white hover:bg-primary/90"
               data-testid="button-consultation"
-              onClick={() => console.log('Consultation clicked')}
+              onClick={() => setLocation('/kontakt')}
             >
               Beratung buchen
             </Button>
