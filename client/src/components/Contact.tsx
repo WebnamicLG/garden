@@ -87,6 +87,15 @@ export default function Contact() {
       return;
     }
     
+    if (!formData.subject.trim()) {
+      toast({
+        variant: "destructive",
+        title: "Fehler",
+        description: "Bitte geben Sie einen Betreff ein."
+      });
+      return;
+    }
+    
     if (!formData.message.trim()) {
       toast({
         variant: "destructive",
@@ -266,12 +275,13 @@ export default function Contact() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="subject">Betreff</Label>
+                      <Label htmlFor="subject">Betreff *</Label>
                       <Input
                         id="subject"
                         name="subject"
                         value={formData.subject}
                         onChange={handleInputChange}
+                        required
                         data-testid="input-subject"
                       />
                     </div>
