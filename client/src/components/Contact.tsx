@@ -19,7 +19,7 @@ const contactInfo = [
   {
     icon: Mail,
     title: "E-Mail",
-    details: ["info[at]gaertnerei-fritz[dot]de", "Antwort binnen 24h"],
+    details: ["info@gaertnerei-fritz.de", "Antwort binnen 24h"],
     action: "E-Mail senden"
   },
   {
@@ -143,6 +143,10 @@ export default function Contact() {
                           >
                             {index === 0 && detailIndex === 0 ? (
                               <a href="tel:+49123456789" className="hover:underline transition-colors">
+                                {detail}
+                              </a>
+                            ) : index === 1 && detailIndex === 0 ? (
+                              <a href="mailto:info@gaertnerei-fritz.de" className="hover:underline transition-colors">
                                 {detail}
                               </a>
                             ) : (
