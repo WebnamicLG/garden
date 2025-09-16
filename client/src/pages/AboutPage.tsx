@@ -258,7 +258,7 @@ export default function AboutPage() {
               const IconComponent = achievement.icon;
               return (
                 <Card key={index} className="text-center hover-elevate" data-testid={`card-stat-${index}`}>
-                  <CardHeader>
+                  <CardHeader className="bg-white">
                     <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                       <IconComponent className="w-8 h-8 text-primary" />
                     </div>
