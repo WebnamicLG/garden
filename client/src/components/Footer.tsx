@@ -141,7 +141,7 @@ export default function Footer() {
         <div className="border-t border-primary-foreground/20 mt-8 pt-6">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-sm text-primary-foreground/80" data-testid="text-footer-copyright">
-              © 2024 Gärtnerei Fritz. Alle Rechte vorbehalten.
+              © {new Date().getFullYear()} Gärtnerei Fritz. Alle Rechte vorbehalten.
             </p>
             <div className="flex items-center space-x-4 text-sm">
               <span className="flex items-center space-x-1" data-testid="text-footer-sustainability">
