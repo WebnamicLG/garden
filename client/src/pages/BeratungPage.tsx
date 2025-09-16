@@ -26,6 +26,7 @@ import {
   MessageCircle
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Link } from "wouter";
 
 import consultingImage from "@assets/generated_images/Landscaping_service_image_586a28e6.png";
 import treeNurseryImage from "@assets/generated_images/Tree_nursery_display_5dd513d6.png";
@@ -432,10 +433,12 @@ export default function BeratungPage() {
                       </div>
                     </div>
                     
-                    <Button variant="outline" className="w-full" data-testid={`button-request-${index}`}>
-                      Beratung anfragen
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
+                    <Link href="/kontakt">
+                      <Button variant="outline" className="w-full" data-testid={`button-request-${index}`}>
+                        Beratung anfragen
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                      </Button>
+                    </Link>
                   </CardContent>
                 </Card>
               );
@@ -781,16 +784,17 @@ export default function BeratungPage() {
                 Beratungstermin vereinbaren
               </Button>
             </a>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="border-primary-foreground text-primary-foreground"
-              data-testid="button-contact-beratung"
-              onClick={() => console.log('Contact beratung clicked')}
-            >
-              <Mail className="w-5 h-5 mr-2" />
-              Unverbindlich anfragen
-            </Button>
+            <Link href="/kontakt">
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="border-primary-foreground text-primary-foreground"
+                data-testid="button-contact-beratung"
+              >
+                <Mail className="w-5 h-5 mr-2" />
+                Unverbindlich anfragen
+              </Button>
+            </Link>
           </div>
           
           <div className="mt-8 pt-8 border-t border-primary-foreground/20">
