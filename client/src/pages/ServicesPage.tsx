@@ -371,15 +371,16 @@ export default function ServicesPage() {
             Unsere Experten freuen sich darauf, Ihre Gartenwünsche zu verwirklichen.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              variant="secondary" 
-              size="lg"
-              data-testid="button-call-now"
-              onClick={() => console.log('Call now clicked')}
-            >
-              <Phone className="w-5 h-5 mr-2" />
-              Jetzt anrufen
-            </Button>
+            <a href="tel:+49123456789">
+              <Button 
+                variant="secondary" 
+                size="lg"
+                data-testid="button-call-now"
+              >
+                <Phone className="w-5 h-5 mr-2" />
+                Jetzt anrufen
+              </Button>
+            </a>
             <Button 
               variant="outline" 
               size="lg" 

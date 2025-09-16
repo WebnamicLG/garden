@@ -41,10 +41,10 @@ export default function Header() {
           </div>
           
           <div className="flex items-center space-x-4">
-            <div className="hidden lg:flex items-center space-x-1 text-sm" data-testid="text-phone">
+            <a href="tel:+49123456789" className="hidden lg:flex items-center space-x-1 text-sm hover-elevate px-2 py-1 rounded-md transition-all" data-testid="link-phone">
               <Phone className="w-4 h-4" />
               <span>+49 123 456 789</span>
-            </div>
+            </a>
             
             <Button variant="secondary" size="sm" data-testid="button-contact">
               Beratung anfragen

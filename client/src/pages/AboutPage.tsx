@@ -357,15 +357,16 @@ export default function AboutPage() {
             Vereinbaren Sie noch heute einen Termin für eine persönliche Beratung.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              variant="secondary" 
-              size="lg"
-              data-testid="button-about-call"
-              onClick={() => console.log('Call about clicked')}
-            >
-              <Phone className="w-5 h-5 mr-2" />
-              +49 123 456 789
-            </Button>
+            <a href="tel:+49123456789">
+              <Button 
+                variant="secondary" 
+                size="lg"
+                data-testid="button-about-call"
+              >
+                <Phone className="w-5 h-5 mr-2" />
+                +49 123 456 789
+              </Button>
+            </a>
             <Button 
               variant="outline" 
               size="lg" 
@@ -397,8 +398,8 @@ export default function AboutPage() {
               <div>
                 <h4 className="font-semibold mb-2">Kontakt</h4>
                 <p className="text-primary-foreground/80">
-                  Telefon: +49 123 456 789<br />
-                  E-Mail: info@gaertnerei-fritz.de
+                  Telefon: <a href="tel:+49123456789" className="hover:underline">+49 123 456 789</a><br />
+                  E-Mail: <a href="mailto:info@gaertnerei-fritz.de" className="hover:underline">info@gaertnerei-fritz.de</a>
                 </p>
               </div>
             </div>
