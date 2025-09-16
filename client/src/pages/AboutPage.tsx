@@ -30,6 +30,14 @@ import treeNurseryImage from "@assets/generated_images/Tree_nursery_display_5dd5
 import flowerDisplayImage from "@assets/generated_images/Colorful_flower_display_9f95a12a.png";
 import herbGardenImage from "@assets/generated_images/Fresh_herb_garden_display_0c45df1b.png";
 
+// Team member portraits
+import klausFritzImage from "@assets/generated_images/Klaus_Fritz_portrait_photo_c8417da3.png";
+import mariaSchneiderImage from "@assets/generated_images/Maria_Schneider_portrait_photo_e44c8757.png";
+import thomasMuellerImage from "@assets/generated_images/Thomas_Müller_portrait_photo_466650aa.png";
+import sarahWeberImage from "@assets/generated_images/Sarah_Weber_portrait_photo_a2e3bd51.png";
+import michaelKoenigImage from "@assets/generated_images/Michael_König_portrait_photo_31623b66.png";
+import lisaHoffmannImage from "@assets/generated_images/Lisa_Hoffmann_portrait_photo_f3e78cfa.png";
+
 const teamMembers = [
   {
     name: "Klaus Fritz",
@@ -38,7 +46,7 @@ const teamMembers = [
     specialties: ["Unternehmensführung", "Gartenplanung", "Kundenkontakt"],
     description: "Gründer der Gärtnerei Fritz mit einer Leidenschaft für nachhaltige Gartengestaltung und persönlichen Kundenservice.",
     qualifications: ["Gärtnermeister", "Betriebswirt", "Nachhaltigkeits-Zertifikat"],
-    image: treeNurseryImage,
+    image: klausFritzImage,
     phone: "+49 123 456 789",
     icon: Award
   },
@@ -49,7 +57,7 @@ const teamMembers = [
     specialties: ["3D-Visualisierung", "Moderne Gartengestaltung", "Farbkonzepte"],
     description: "Kreative Gartenplanerin mit Fokus auf innovative und nachhaltige Gartenkonzepte. Expertin für 3D-Visualisierung.",
     qualifications: ["Landschaftsarchitektin", "3D-Design-Zertifikat", "Nachhaltigkeits-Spezialistin"],
-    image: flowerDisplayImage,
+    image: mariaSchneiderImage,
     phone: "+49 123 456 790",
     icon: Palette
   },
@@ -60,7 +68,7 @@ const teamMembers = [
     specialties: ["Hardscaping", "Wasserspiele", "Terrassenbau"],
     description: "Erfahrener Landschaftsbau-Meister mit Expertise in komplexen Bauprojekten und handwerklicher Perfektion.",
     qualifications: ["Landschaftsbau-Meister", "Naturstein-Spezialist", "Wasserbau-Zertifikat"],
-    image: treeNurseryImage,
+    image: thomasMuellerImage,
     phone: "+49 123 456 791",
     icon: Scissors
   },
@@ -71,7 +79,7 @@ const teamMembers = [
     specialties: ["Pflanzenzucht", "Bio-Anbau", "Schädlingsbekämpfung"],
     description: "Botanikerin und Pflanzenspezialistin mit umfassendem Wissen über heimische und exotische Pflanzenarten.",
     qualifications: ["Diplom-Biologin", "Bio-Zertifizierung", "Pflanzenschutz-Sachkunde"],
-    image: herbGardenImage,
+    image: sarahWeberImage,
     phone: "+49 123 456 792",
     icon: Sprout
   },
@@ -82,7 +90,7 @@ const teamMembers = [
     specialties: ["Baumschnitt", "Baumpflege", "Gefahrenbaumfällung"],
     description: "Zertifizierter Baumpfleger mit Spezialisierung auf Altbaumerhaltung und professionelle Baumpflegemaßnahmen.",
     qualifications: ["Zertifizierter Baumpfleger", "Motorsägen-Führerschein", "Seilklettertechnik"],
-    image: treeNurseryImage,
+    image: michaelKoenigImage,
     phone: "+49 123 456 793",
     icon: TreePine
   },
@@ -93,7 +101,7 @@ const teamMembers = [
     specialties: ["Kundenbetreuung", "Pflanzenberatung", "Verkauf"],
     description: "Freundliche und kompetente Kundenberaterin mit großem Wissen über Pflanzen und Gartenbedarf.",
     qualifications: ["Gärtnerin", "Verkaufstraining", "Kundenservice-Zertifikat"],
-    image: flowerDisplayImage,
+    image: lisaHoffmannImage,
     phone: "+49 123 456 794",
     icon: Heart
   }
