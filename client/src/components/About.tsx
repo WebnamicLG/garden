@@ -48,7 +48,7 @@ export default function About() {
             const IconComponent = stat.icon;
             return (
               <Card key={index} className="text-center hover-elevate" data-testid={`card-stat-${index}`}>
-                <CardContent className="pt-6">
+                <CardContent className="pt-6 bg-white">
                   <div className="flex justify-center mb-3">
                     <div className="p-3 bg-primary/10 rounded-full">
                       <IconComponent className={`w-6 h-6 ${stat.color}`} />
