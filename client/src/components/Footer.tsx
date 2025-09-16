@@ -23,8 +23,8 @@ const footerLinks = {
     { label: "Gemüse", href: "#vegetables" }
   ],
   legal: [
-    { label: "Impressum", href: "/impressum" },
-    { label: "Datenschutz", href: "/datenschutz" }
+    { label: "Datenschutz", href: "/datenschutz" },
+    { label: "Impressum", href: "/impressum" }
   ]
 };
 
