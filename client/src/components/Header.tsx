@@ -7,12 +7,19 @@ export default function Header() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-8">
-            <div className="flex items-center space-x-2">
+            <button 
+              className="flex items-center space-x-2 hover-elevate px-2 py-1 rounded-md transition-all"
+              onClick={() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                console.log('Logo clicked - scrolling to top');
+              }}
+              data-testid="button-logo"
+            >
               <Leaf className="w-8 h-8" />
               <h1 className="text-2xl font-bold" data-testid="text-logo">
                 Gärtnerei Fritz
               </h1>
-            </div>
+            </button>
             <nav className="hidden md:flex space-x-6" data-testid="nav-main">
               <a href="#home" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-home">
                 Home
