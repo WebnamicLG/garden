@@ -6,7 +6,6 @@ import { ProtectedEmail } from "@/components/ProtectedEmail";
 const footerLinks = {
   company: [
     { label: "Über uns", href: "#about" },
-    { label: "Unsere Geschichte", href: "#story" },
     { label: "Team", href: "#team" },
     { label: "Karriere", href: "#jobs" }
   ],
