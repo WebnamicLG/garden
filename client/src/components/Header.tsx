@@ -14,19 +14,19 @@ export default function Header() {
               </h1>
             </div>
             <nav className="hidden md:flex space-x-6" data-testid="nav-main">
-              <a href="#home" className="hover-elevate px-3 py-2 rounded-md" data-testid="link-home">
+              <a href="#home" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-home">
                 Home
               </a>
-              <a href="#pflanzen" className="hover-elevate px-3 py-2 rounded-md" data-testid="link-plants">
+              <a href="#pflanzen" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-plants">
                 Pflanzen
               </a>
-              <a href="#services" className="hover-elevate px-3 py-2 rounded-md" data-testid="link-services">
+              <a href="#services" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-services">
                 Services
               </a>
-              <a href="#about" className="hover-elevate px-3 py-2 rounded-md" data-testid="link-about">
+              <a href="#about" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-about">
                 Über uns
               </a>
-              <a href="#contact" className="hover-elevate px-3 py-2 rounded-md" data-testid="link-contact">
+              <a href="#contact" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-contact">
                 Kontakt
               </a>
             </nav>
