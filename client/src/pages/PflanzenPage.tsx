@@ -1,8 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Leaf, Sun, Droplets, Thermometer, ShoppingCart, Heart, Star } from "lucide-react";
+import { ArrowRight, Leaf, Sun, Droplets, Thermometer, ShoppingCart, Heart, Star, Calendar } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useLocation } from "wouter";
 
 import flowersImage from "@assets/generated_images/Colorful_flower_display_9f95a12a.png";
 import herbsImage from "@assets/generated_images/Fresh_herb_garden_display_0c45df1b.png";
@@ -108,6 +109,7 @@ const careGuide = [
 
 export default function PflanzenPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     document.title = "Pflanzen | Gärtnerei Fritz";
@@ -315,11 +317,11 @@ export default function PflanzenPage() {
             <Button 
               variant="secondary" 
               size="lg"
-              data-testid="button-visit-us"
-              onClick={() => console.log('Visit us clicked')}
+              data-testid="button-consultation"
+              onClick={() => setLocation('/kontakt')}
             >
-              <ShoppingCart className="w-5 h-5 mr-2" />
-              Gärtnerei besuchen
+              <Calendar className="w-5 h-5 mr-2" />
+              Beratung vereinbaren
             </Button>
           </div>
         </div>
