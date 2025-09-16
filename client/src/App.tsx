@@ -9,10 +9,10 @@ import Hero from "@/components/Hero";
 import PlantCategories from "@/components/PlantCategories";
 import Services from "@/components/Services";
 import About from "@/components/About";
-import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Impressum from "@/components/Impressum";
 import Datenschutz from "@/components/Datenschutz";
+import KontaktPage from "@/pages/KontaktPage";
 
 function HomePage() {
   return (
@@ -21,7 +21,6 @@ function HomePage() {
       <PlantCategories />
       <Services />
       <About />
-      <Contact />
     </main>
   );
 }
@@ -30,6 +29,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={HomePage} />
+      <Route path="/kontakt" component={KontaktPage} />
       <Route path="/impressum" component={Impressum} />
       <Route path="/datenschutz" component={Datenschutz} />
       {/* Fallback to home for any other route */}

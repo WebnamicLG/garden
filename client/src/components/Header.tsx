@@ -1,5 +1,6 @@
 import { Menu, Phone, Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 
 export default function Header() {
   return (
@@ -21,9 +22,9 @@ export default function Header() {
               </h1>
             </button>
             <nav className="hidden md:flex space-x-6" data-testid="nav-main">
-              <a href="#home" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-home">
+              <Link href="/" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-home">
                 Home
-              </a>
+              </Link>
               <a href="#pflanzen" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-plants">
                 Pflanzen
               </a>
@@ -33,9 +34,9 @@ export default function Header() {
               <a href="#about" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-about">
                 Über uns
               </a>
-              <a href="#contact" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-contact">
+              <Link href="/kontakt" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-contact">
                 Kontakt
-              </a>
+              </Link>
             </nav>
           </div>
           
