@@ -1,4 +1,4 @@
-import { Leaf, Facebook, Instagram, Mail, Phone } from "lucide-react";
+import { Leaf, Facebook, Instagram, Mail, Phone, Shield, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const footerLinks = {
@@ -156,9 +156,15 @@ export default function Footer() {
                 <span>100% nachhaltig</span>
               </span>
               <span className="text-primary-foreground/60">•</span>
-              <span data-testid="text-footer-certification">Bio-zertifiziert</span>
+              <span className="flex items-center space-x-1" data-testid="text-footer-certification">
+                <Shield className="w-4 h-4 text-blue-400" />
+                <span>Bio-zertifiziert</span>
+              </span>
               <span className="text-primary-foreground/60">•</span>
-              <span data-testid="text-footer-regional">Regional verwurzelt</span>
+              <span className="flex items-center space-x-1" data-testid="text-footer-regional">
+                <MapPin className="w-4 h-4 text-orange-400" />
+                <span>Regional verwurzelt</span>
+              </span>
             </div>
           </div>
         </div>
