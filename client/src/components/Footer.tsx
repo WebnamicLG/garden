@@ -4,9 +4,6 @@ import { Link } from "wouter";
 import { ProtectedEmail } from "@/components/ProtectedEmail";
 
 const footerLinks = {
-  company: [
-    { label: "Über uns", href: "/about" }
-  ],
   services: [
     { label: "Gartenplanung", href: "/services/gartenplanung" },
     { label: "Landschaftsbau", href: "/services/landschaftsbau" },
@@ -29,7 +26,7 @@ export default function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground" data-testid="footer-main">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="lg:col-span-2">
             <Link 
@@ -107,24 +104,6 @@ export default function Footer() {
           </div>
           
           {/* Links Sections */}
-          <div>
-            <h4 className="font-semibold mb-4" data-testid="text-footer-company-title">Unternehmen</h4>
-            <ul className="space-y-2">
-              {footerLinks.company.map((link, index) => (
-                <li key={index}>
-                  <a 
-                    href={link.href}
-                    className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors hover-elevate px-1 py-1 rounded"
-                    data-testid={`link-footer-company-${index}`}
-                    onClick={() => console.log(`${link.label} clicked`)}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          
           <div>
             <h4 className="font-semibold mb-4" data-testid="text-footer-services-title">Services</h4>
             <ul className="space-y-2">
