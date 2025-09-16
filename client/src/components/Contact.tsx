@@ -173,14 +173,6 @@ export default function Contact() {
                           </p>
                         ))}
                       </div>
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                        data-testid={`button-contact-action-${index}`}
-                        onClick={() => console.log(`${info.action} clicked`)}
-                      >
-                        {info.action}
-                      </Button>
                     </CardContent>
                   </Card>
                 );
