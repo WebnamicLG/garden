@@ -28,9 +28,9 @@ export default function Header() {
               <Link href="/pflanzen" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-plants">
                 Pflanzen
               </Link>
-              <a href="#services" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-services">
+              <Link href="/services" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-services">
                 Services
-              </a>
+              </Link>
               <a href="#about" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-about">
                 Über uns
               </a>

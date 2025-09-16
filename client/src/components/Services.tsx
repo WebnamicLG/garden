@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Scissors, Users, Truck, MessageCircle } from "lucide-react";
+import { Link } from "wouter";
 import landscapingImage from "@assets/generated_images/Landscaping_service_image_586a28e6.png";
 
 const services = [
@@ -93,14 +94,15 @@ export default function Services() {
                       ))}
                     </div>
                     
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      data-testid={`button-request-${service.id}`}
-                      onClick={() => console.log(`Request ${service.title} clicked`)}
-                    >
-                      Anfrage stellen
-                    </Button>
+                    <Link href="/services">
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        data-testid={`button-request-${service.id}`}
+                      >
+                        Mehr erfahren
+                      </Button>
+                    </Link>
                   </CardContent>
                 </Card>
               );
