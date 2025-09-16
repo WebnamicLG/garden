@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Phone, Mail, MapPin, Clock, CheckCircle } from "lucide-react";
 import { useState } from "react";
 import { GoogleMap } from "@/components/GoogleMap";
@@ -42,7 +43,8 @@ export default function Contact() {
     email: "",
     phone: "",
     subject: "",
-    message: ""
+    message: "",
+    privacyConsent: false
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const { toast } = useToast();
@@ -51,6 +53,13 @@ export default function Contact() {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
     // Reset submitted state when user starts typing again
+    if (isSubmitted) {
+      setIsSubmitted(false);
+    }
+  };
+
+  const handleCheckboxChange = (checked: boolean) => {
+    setFormData(prev => ({ ...prev, privacyConsent: checked }));
     if (isSubmitted) {
       setIsSubmitted(false);
     }
@@ -87,6 +96,15 @@ export default function Contact() {
       return;
     }
 
+    if (!formData.privacyConsent) {
+      toast({
+        variant: "destructive",
+        title: "Fehler",
+        description: "Bitte stimmen Sie der Datenschutzerklärung zu."
+      });
+      return;
+    }
+
     // Success - show thank you message
     setIsSubmitted(true);
     toast({
@@ -96,7 +114,7 @@ export default function Contact() {
     });
     
     // Reset form
-    setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
+    setFormData({ name: "", email: "", phone: "", subject: "", message: "", privacyConsent: false });
   };
 
   return (
@@ -278,6 +296,31 @@ export default function Contact() {
                       rows={5}
                       data-testid="textarea-message"
                     />
+                  </div>
+                  
+                  <div className="flex items-start space-x-2">
+                    <Checkbox
+                      id="privacy-consent"
+                      checked={formData.privacyConsent}
+                      onCheckedChange={handleCheckboxChange}
+                      data-testid="checkbox-privacy"
+                      className="mt-0.5"
+                    />
+                    <Label 
+                      htmlFor="privacy-consent" 
+                      className="text-sm text-muted-foreground leading-relaxed cursor-pointer"
+                    >
+                      Ich stimme der Verarbeitung meiner Daten gemäß{" "}
+                      <a 
+                        href="/datenschutz" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-primary hover:underline"
+                      >
+                        Datenschutz
+                      </a>{" "}
+                      zu. Die Daten werden vertraulich behandelt und nicht an Dritte weitergegeben.
+                    </Label>
                   </div>
                   
                   <Button 
