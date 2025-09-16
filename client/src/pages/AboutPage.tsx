@@ -30,7 +30,7 @@ const teamMembers = [
     experience: "35+ Jahre",
     specialization: "Gartenplanung & Baumschule",
     image: treeNurseryImage,
-    description: "Fritz gründete die Gärtnerei 1988 mit der Vision, Menschen zu helfen, ihre grünen Träume zu verwirklichen."
+    description: "Fritz gründete die Gärtnerei 1988 mit der Vision, Menschen zu helfen, ihre grüne Träume zu verwirklichen."
   },
   {
     name: "Maria Müller",
