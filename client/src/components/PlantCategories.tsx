@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 
 import flowersImage from "@assets/generated_images/Colorful_flower_display_9f95a12a.png";
 import herbsImage from "@assets/generated_images/Fresh_herb_garden_display_0c45df1b.png";
@@ -82,19 +83,17 @@ export default function PlantCategories() {
                   {category.description}
                 </p>
                 
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  className="w-full justify-between group"
-                  data-testid={`button-view-${category.id}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    console.log(`View ${category.title} clicked`);
-                  }}
-                >
-                  Anzeigen
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                <Link href="/pflanzen">
+                  <Button 
+                    variant="ghost" 
+                    size="sm" 
+                    className="w-full justify-between group"
+                    data-testid={`button-view-${category.id}`}
+                  >
+                    Anzeigen
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
               </CardContent>
             </Card>
           ))}

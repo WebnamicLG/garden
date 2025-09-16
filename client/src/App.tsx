@@ -14,6 +14,7 @@ import Footer from "@/components/Footer";
 import Impressum from "@/components/Impressum";
 import Datenschutz from "@/components/Datenschutz";
 import KontaktPage from "@/pages/KontaktPage";
+import PflanzenPage from "@/pages/PflanzenPage";
 
 function ScrollToTopOnRouteChange() {
   const [location] = useLocation();
@@ -47,6 +48,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={HomePage} />
+      <Route path="/pflanzen" component={PflanzenPage} />
       <Route path="/kontakt" component={KontaktPage} />
       <Route path="/impressum" component={Impressum} />
       <Route path="/datenschutz" component={Datenschutz} />
