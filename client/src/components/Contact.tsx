@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { useState } from "react";
+import { GoogleMap } from "@/components/GoogleMap";
 
 const contactInfo = [
   {
@@ -16,13 +17,13 @@ const contactInfo = [
   {
     icon: Mail,
     title: "E-Mail",
-    details: ["info@gruene-oase.de", "Antwort binnen 24h"],
+    details: ["info@gaertnerei-fritz.de", "Antwort binnen 24h"],
     action: "E-Mail senden"
   },
   {
     icon: MapPin,
     title: "Adresse",
-    details: ["Gartenstraße 42", "12345 Grünstadt"],
+    details: ["Vor dem Bardowicker Tore 6a", "21339 Lüneburg"],
     action: "Route planen"
   },
   {
@@ -114,19 +115,19 @@ export default function Contact() {
               })}
             </div>
 
-            {/* Map Placeholder */}
+            {/* Google Maps */}
             <Card className="mt-8">
-              <CardContent className="p-0">
-                <div 
-                  className="h-64 bg-muted rounded-lg flex items-center justify-center"
-                  data-testid="map-placeholder"
-                >
-                  <div className="text-center text-muted-foreground">
-                    <MapPin className="w-12 h-12 mx-auto mb-2" />
-                    <p>Interaktive Karte</p>
-                    <p className="text-sm">Gartenstraße 42, 12345 Grünstadt</p>
-                  </div>
-                </div>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <MapPin className="w-5 h-5 text-primary" />
+                  <span data-testid="text-map-title">So finden Sie uns</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <GoogleMap 
+                  address="Vor dem Bardowicker Tore 6a, 21339 Lüneburg, Deutschland"
+                  className="w-full h-64 rounded-lg border"
+                />
               </CardContent>
             </Card>
           </div>

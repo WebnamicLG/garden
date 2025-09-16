@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useEffect } from "react";
+import { GoogleMap } from "@/components/GoogleMap";
 
 export default function Impressum() {
   useEffect(() => {
@@ -43,8 +44,8 @@ export default function Impressum() {
               <div>
                 <h4 className="font-medium mb-1" data-testid="text-address-title">Anschrift:</h4>
                 <p className="text-muted-foreground" data-testid="text-address-details">
-                  Gartenstraße 42<br />
-                  12345 Grünstadt<br />
+                  Vor dem Bardowicker Tore 6a<br />
+                  21339 Lüneburg<br />
                   Deutschland
                 </p>
               </div>
@@ -92,8 +93,8 @@ export default function Impressum() {
                 <h4 className="font-medium mb-1" data-testid="text-responsible-title">Inhaltlich verantwortlich nach § 18 Abs. 2 MStV:</h4>
                 <p className="text-muted-foreground" data-testid="text-responsible-person">
                   Fritz Müller<br />
-                  Gartenstraße 42<br />
-                  12345 Grünstadt
+                  Vor dem Bardowicker Tore 6a<br />
+                  21339 Lüneburg
                 </p>
               </div>
             </CardContent>
@@ -131,6 +132,22 @@ export default function Impressum() {
                   bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
                 </p>
               </div>
+            </CardContent>
+          </Card>
+
+          {/* Standort Karte */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center space-x-2">
+                <MapPin className="w-5 h-5 text-primary" />
+                <span data-testid="text-location-title">Standort</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <GoogleMap 
+                address="Vor dem Bardowicker Tore 6a, 21339 Lüneburg, Deutschland"
+                className="w-full h-80 rounded-lg border"
+              />
             </CardContent>
           </Card>
 

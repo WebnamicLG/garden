@@ -6,6 +6,17 @@ import { sendContactFormEmail } from "./sendgrid";
 import { fromZodError } from "zod-validation-error";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Google Maps API key endpoint
+  app.get("/api/maps/config", (req, res) => {
+    const apiKey = process.env.GOOGLE_API_KEY;
+    
+    if (!apiKey) {
+      return res.status(500).json({ error: 'Google Maps API key not configured' });
+    }
+    
+    res.json({ apiKey });
+  });
+
   // Contact form endpoint
   app.post("/api/contact", async (req, res) => {
     try {
