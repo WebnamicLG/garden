@@ -24,8 +24,8 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <Button 
               size="lg" 
-              variant="secondary"
-              className="bg-white/90 text-primary hover:bg-white backdrop-blur-sm"
+              variant="default"
+              className="bg-primary text-white hover:bg-primary/90"
               data-testid="button-explore-plants"
               onClick={() => console.log('Explore plants clicked')}
             >
@@ -34,8 +34,8 @@ export default function Hero() {
             </Button>
             <Button 
               size="lg" 
-              variant="outline"
-              className="border-white/50 text-white hover:bg-white/10 backdrop-blur-sm"
+              variant="default"
+              className="bg-primary text-white hover:bg-primary/90"
               data-testid="button-consultation"
               onClick={() => console.log('Consultation clicked')}
             >
