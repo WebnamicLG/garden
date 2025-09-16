@@ -530,6 +530,10 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* White Separator */}
+      <div className="py-8 bg-white dark:bg-background" aria-hidden="true" data-testid="section-white-separator">
+      </div>
     </div>
   );
 }
