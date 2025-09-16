@@ -9,10 +9,10 @@ const footerLinks = {
     { label: "Team", href: "/team" }
   ],
   services: [
-    { label: "Gartenplanung", href: "#planning" },
-    { label: "Landschaftsbau", href: "#landscaping" },
-    { label: "Pflanzenpflege", href: "#care" },
-    { label: "Beratung", href: "#consultation" }
+    { label: "Gartenplanung", href: "/services/gartenplanung" },
+    { label: "Landschaftsbau", href: "/services/landschaftsbau" },
+    { label: "Pflanzenpflege", href: "/services/pflanzenpflege" },
+    { label: "Beratung", href: "/services/beratung" }
   ],
   plants: [
     { label: "Blumen", href: "#flowers" },
@@ -129,14 +129,25 @@ export default function Footer() {
             <ul className="space-y-2">
               {footerLinks.services.map((link, index) => (
                 <li key={index}>
-                  <a 
-                    href={link.href}
-                    className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors hover-elevate px-1 py-1 rounded"
-                    data-testid={`link-footer-services-${index}`}
-                    onClick={() => console.log(`${link.label} clicked`)}
-                  >
-                    {link.label}
-                  </a>
+                  {link.href.startsWith('/') ? (
+                    <Link 
+                      href={link.href}
+                      className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors hover-elevate px-1 py-1 rounded"
+                      data-testid={`link-footer-services-${index}`}
+                      onClick={() => console.log(`${link.label} clicked`)}
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a 
+                      href={link.href}
+                      className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors hover-elevate px-1 py-1 rounded"
+                      data-testid={`link-footer-services-${index}`}
+                      onClick={() => console.log(`${link.label} clicked`)}
+                    >
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
