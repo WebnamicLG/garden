@@ -21,14 +21,17 @@ export function GoogleMap({ address, className = "w-full h-64" }: GoogleMapProps
   useEffect(() => {
     const loadGoogleMaps = async () => {
       try {
+        console.log('Loading Google Maps for address:', address);
         // Fetch API key from server
         const response = await fetch('/api/maps/config');
         if (!response.ok) {
           throw new Error('Failed to get Google Maps configuration');
         }
         const { apiKey } = await response.json();
+        console.log('Google Maps API key received');
 
         if (window.google && window.google.maps) {
+          console.log('Google Maps already loaded, initializing map');
           initializeMap();
           return;
         }
@@ -36,16 +39,22 @@ export function GoogleMap({ address, className = "w-full h-64" }: GoogleMapProps
         // Remove any existing Google Maps scripts first
         const existingScript = document.querySelector('script[src*="maps.googleapis.com"]');
         if (existingScript) {
+          console.log('Removing existing Google Maps script');
           existingScript.remove();
         }
 
         // Load Google Maps script
+        console.log('Loading Google Maps script with API key');
         const script = document.createElement('script');
         script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places`;
         script.async = true;
         script.defer = true;
-        script.onload = initializeMap;
+        script.onload = () => {
+          console.log('Google Maps script loaded successfully');
+          initializeMap();
+        };
         script.onerror = () => {
+          console.error('Failed to load Google Maps script');
           setError('Failed to load Google Maps');
           setIsLoading(false);
         };

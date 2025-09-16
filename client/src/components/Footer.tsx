@@ -54,7 +54,8 @@ export default function Footer() {
             
             <div className="space-y-2 mb-6">
               <div className="flex items-center space-x-2" data-testid="text-footer-address">
-                <span className="text-sm">Gartenstraße 42, 12345 Grünstadt</span>
+                <MapPin className="w-4 h-4" />
+                <span className="text-sm">Vor dem Bardowicker Tore 6a, 21339 Lüneburg</span>
               </div>
               <div className="flex items-center space-x-2" data-testid="text-footer-phone">
                 <Phone className="w-4 h-4" />
