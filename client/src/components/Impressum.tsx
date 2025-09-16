@@ -134,36 +134,6 @@ export default function Impressum() {
             </CardContent>
           </Card>
 
-          {/* Online-Streitbeilegung */}
-          <Card>
-            <CardHeader>
-              <CardTitle data-testid="text-dispute-title">Online-Streitbeilegung</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-sm text-muted-foreground" data-testid="text-dispute-content">
-                Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: 
-                <a 
-                  href="https://ec.europa.eu/consumers/odr/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-primary hover:underline ml-1"
-                  data-testid="link-eu-dispute"
-                >
-                  https://ec.europa.eu/consumers/odr/
-                </a>
-                <br />
-                Unsere E-Mail-Adresse finden Sie oben im Impressum.
-              </p>
-              
-              <div>
-                <h4 className="font-medium mb-2" data-testid="text-vsbg-title">Verbraucherstreitbeilegung/Universalschlichtungsstelle</h4>
-                <p className="text-sm text-muted-foreground" data-testid="text-vsbg-content">
-                  Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer 
-                  Verbraucherschlichtungsstelle teilzunehmen.
-                </p>
-              </div>
-            </CardContent>
-          </Card>
         </div>
       </div>
     </div>
