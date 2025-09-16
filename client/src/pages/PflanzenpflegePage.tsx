@@ -499,16 +499,12 @@ export default function PflanzenpflegePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {seasonalCare.map((season, index) => {
               const IconComponent = season.icon;
-              const isSelected = selectedSeason === index;
               
               return (
                 <Card 
                   key={index} 
-                  className={`hover-elevate cursor-pointer transition-all ${
-                    isSelected ? 'ring-2 ring-primary' : ''
-                  } ${season.bgColor}`}
+                  className={`hover-elevate ${season.bgColor}`}
                   data-testid={`card-season-${index}`}
-                  onClick={() => setSelectedSeason(isSelected ? null : index)}
                 >
                   <CardHeader className="text-center">
                     <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 ${season.bgColor}`}>
@@ -518,18 +514,16 @@ export default function PflanzenpflegePage() {
                       {season.season}
                     </CardTitle>
                   </CardHeader>
-                  {isSelected && (
-                    <CardContent className="pt-0">
-                      <div className="space-y-2">
-                        {season.tasks.map((task, taskIndex) => (
-                          <div key={taskIndex} className="flex items-start text-sm">
-                            <CheckCircle className="w-4 h-4 text-green-600 mr-2 mt-0.5" />
-                            <span>{task}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </CardContent>
-                  )}
+                  <CardContent className="pt-0">
+                    <div className="space-y-2">
+                      {season.tasks.map((task, taskIndex) => (
+                        <div key={taskIndex} className="flex items-start text-sm">
+                          <CheckCircle className="w-4 h-4 text-green-600 mr-2 mt-0.5" />
+                          <span>{task}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
                 </Card>
               );
             })}
