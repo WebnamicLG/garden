@@ -321,15 +321,6 @@ export default function PflanzenPage() {
               <ShoppingCart className="w-5 h-5 mr-2" />
               Gärtnerei besuchen
             </Button>
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
-              data-testid="button-contact-expert"
-              onClick={() => console.log('Contact expert clicked')}
-            >
-              Beratung vereinbaren
-            </Button>
           </div>
         </div>
       </section>
