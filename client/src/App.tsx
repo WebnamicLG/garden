@@ -1,3 +1,4 @@
+import { Switch, Route } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
@@ -10,6 +11,30 @@ import Services from "@/components/Services";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import Impressum from "@/components/Impressum";
+
+function HomePage() {
+  return (
+    <main>
+      <Hero />
+      <PlantCategories />
+      <Services />
+      <About />
+      <Contact />
+    </main>
+  );
+}
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={HomePage} />
+      <Route path="/impressum" component={Impressum} />
+      {/* Fallback to home for any other route */}
+      <Route path="/:rest*" component={HomePage} />
+    </Switch>
+  );
+}
 
 function App() {
   return (
@@ -17,13 +42,7 @@ function App() {
       <TooltipProvider>
         <div className="min-h-screen bg-background">
           <Header />
-          <main>
-            <Hero />
-            <PlantCategories />
-            <Services />
-            <About />
-            <Contact />
-          </main>
+          <Router />
           <Footer />
         </div>
         <Toaster />

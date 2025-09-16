@@ -1,5 +1,6 @@
 import { Leaf, Facebook, Instagram, Mail, Phone, Shield, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
 
 const footerLinks = {
   company: [
@@ -21,7 +22,7 @@ const footerLinks = {
     { label: "Gemüse", href: "#vegetables" }
   ],
   legal: [
-    { label: "Impressum", href: "#imprint" },
+    { label: "Impressum", href: "/impressum" },
     { label: "Datenschutz", href: "#privacy" },
     { label: "AGB", href: "#terms" },
     { label: "Widerrufsrecht", href: "#return" }
@@ -63,7 +64,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-2" data-testid="text-footer-email">
                 <Mail className="w-4 h-4" />
-                <span className="text-sm">info@gruene-oase.de</span>
+                <span className="text-sm">info@gaertnerei-fritz.de</span>
               </div>
             </div>
             
@@ -131,14 +132,25 @@ export default function Footer() {
             <ul className="space-y-2">
               {footerLinks.legal.map((link, index) => (
                 <li key={index}>
-                  <a 
-                    href={link.href}
-                    className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors hover-elevate px-1 py-1 rounded"
-                    data-testid={`link-footer-legal-${index}`}
-                    onClick={() => console.log(`${link.label} clicked`)}
-                  >
-                    {link.label}
-                  </a>
+                  {link.href.startsWith('/') ? (
+                    <Link 
+                      href={link.href}
+                      className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors hover-elevate px-1 py-1 rounded"
+                      data-testid={`link-footer-legal-${index}`}
+                      onClick={() => console.log(`${link.label} clicked`)}
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a 
+                      href={link.href}
+                      className="text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors hover-elevate px-1 py-1 rounded"
+                      data-testid={`link-footer-legal-${index}`}
+                      onClick={() => console.log(`${link.label} clicked`)}
+                    >
+                      {link.label}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
