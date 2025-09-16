@@ -59,7 +59,9 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-2" data-testid="text-footer-phone">
                 <Phone className="w-4 h-4" />
-                <span className="text-sm">+49 123 456 789</span>
+                <a href="tel:+49123456789" className="text-sm hover:underline transition-colors">
+                  +49 123 456 789
+                </a>
               </div>
               <div className="flex items-center space-x-2" data-testid="text-footer-email">
                 <Mail className="w-4 h-4" />
