@@ -81,7 +81,7 @@ export default function Services() {
                     </div>
                   </CardHeader>
                   
-                  <CardContent className="pt-0">
+                  <CardContent className="pt-0 bg-white">
                     <div className="flex flex-wrap gap-2 mb-4">
                       {service.features.map((feature, index) => (
                         <span 
