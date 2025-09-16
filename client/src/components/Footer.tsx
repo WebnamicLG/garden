@@ -26,7 +26,7 @@ export default function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground" data-testid="footer-main">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Company Info */}
           <div className="lg:col-span-2">
             <Link 
@@ -47,7 +47,11 @@ export default function Footer() {
               Ihr Partner für wunderschöne Gärten seit über 30 Jahren. 
               Nachhaltigkeit, Qualität und persönliche Beratung stehen bei uns im Mittelpunkt.
             </p>
-            
+          </div>
+          
+          {/* Contact Info */}
+          <div>
+            <h4 className="font-semibold mb-4" data-testid="text-footer-contact-title">Kontakt</h4>
             <div className="space-y-2 mb-6">
               <div className="flex items-center space-x-2" data-testid="text-footer-address">
                 <MapPin className="w-4 h-4" />
