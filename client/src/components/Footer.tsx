@@ -76,8 +76,9 @@ export default function Footer() {
             <div className="flex items-center space-x-4">
               <Link href="/kontakt">
                 <Button 
-                  variant="secondary" 
+                  variant="default"
                   size="sm"
+                  className="bg-green-600 text-white hover:bg-green-700"
                   data-testid="button-footer-contact"
                 >
                   Kontakt
