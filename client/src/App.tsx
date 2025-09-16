@@ -1,8 +1,9 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { queryClient } from "./lib/queryClient";
+import { useEffect } from "react";
 
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -13,6 +14,23 @@ import Footer from "@/components/Footer";
 import Impressum from "@/components/Impressum";
 import Datenschutz from "@/components/Datenschutz";
 import KontaktPage from "@/pages/KontaktPage";
+
+function ScrollToTopOnRouteChange() {
+  const [location] = useLocation();
+  
+  useEffect(() => {
+    // Check if user prefers reduced motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    // Scroll to top when route changes (but not for hash-only changes)
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
+    });
+  }, [location]);
+  
+  return null;
+}
 
 function HomePage() {
   return (
@@ -42,6 +60,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <ScrollToTopOnRouteChange />
         <div className="min-h-screen bg-background">
           <Header />
           <Router />
