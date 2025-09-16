@@ -66,25 +66,37 @@ export default function Footer() {
               </div>
             </div>
             
-            <div className="flex space-x-3">
-              <Button 
-                variant="ghost" 
-                size="icon"
-                className="hover:bg-primary-foreground/10"
-                data-testid="button-social-facebook"
-                onClick={() => console.log('Facebook clicked')}
-              >
-                <Facebook className="w-5 h-5" />
-              </Button>
-              <Button 
-                variant="ghost" 
-                size="icon"
-                className="hover:bg-primary-foreground/10"
-                data-testid="button-social-instagram"
-                onClick={() => console.log('Instagram clicked')}
-              >
-                <Instagram className="w-5 h-5" />
-              </Button>
+            <div className="flex items-center space-x-4">
+              <Link href="/kontakt">
+                <Button 
+                  variant="secondary" 
+                  size="sm"
+                  data-testid="button-footer-contact"
+                >
+                  Kontakt
+                </Button>
+              </Link>
+              
+              <div className="flex space-x-3">
+                <Button 
+                  variant="ghost" 
+                  size="icon"
+                  className="hover:bg-primary-foreground/10"
+                  data-testid="button-social-facebook"
+                  onClick={() => console.log('Facebook clicked')}
+                >
+                  <Facebook className="w-5 h-5" />
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="icon"
+                  className="hover:bg-primary-foreground/10"
+                  data-testid="button-social-instagram"
+                  onClick={() => console.log('Instagram clicked')}
+                >
+                  <Instagram className="w-5 h-5" />
+                </Button>
+              </div>
             </div>
           </div>
           
