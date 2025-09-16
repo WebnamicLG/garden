@@ -23,7 +23,7 @@ const footerLinks = {
   ],
   legal: [
     { label: "Impressum", href: "/impressum" },
-    { label: "Datenschutz", href: "#privacy" },
+    { label: "Datenschutz", href: "/datenschutz" },
     { label: "AGB", href: "#terms" },
     { label: "Widerrufsrecht", href: "#return" }
   ]
