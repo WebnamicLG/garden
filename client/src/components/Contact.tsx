@@ -3,9 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, CheckCircle } from "lucide-react";
 import { useState } from "react";
 import { GoogleMap } from "@/components/GoogleMap";
+import { useToast } from "@/hooks/use-toast";
 
 const contactInfo = [
   {
@@ -42,16 +43,58 @@ export default function Contact() {
     subject: "",
     message: ""
   });
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const { toast } = useToast();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    // Reset submitted state when user starts typing again
+    if (isSubmitted) {
+      setIsSubmitted(false);
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Contact form submitted:', formData);
-    alert('Vielen Dank für Ihre Nachricht! Wir melden uns bald bei Ihnen.');
+    
+    // Simple validation
+    if (!formData.name.trim()) {
+      toast({
+        variant: "destructive",
+        title: "Fehler",
+        description: "Bitte geben Sie Ihren Namen ein."
+      });
+      return;
+    }
+    
+    if (!formData.email.trim()) {
+      toast({
+        variant: "destructive", 
+        title: "Fehler",
+        description: "Bitte geben Sie Ihre E-Mail-Adresse ein."
+      });
+      return;
+    }
+    
+    if (!formData.message.trim()) {
+      toast({
+        variant: "destructive",
+        title: "Fehler", 
+        description: "Bitte geben Sie eine Nachricht ein."
+      });
+      return;
+    }
+
+    // Success - show thank you message
+    setIsSubmitted(true);
+    toast({
+      title: "Danke!",
+      description: "Kontaktanfrage erhalten. Wir melden uns bald bei Ihnen.",
+      duration: 5000
+    });
+    
+    // Reset form
     setFormData({ name: "", email: "", phone: "", subject: "", message: "" });
   };
 
@@ -139,6 +182,30 @@ export default function Contact() {
                 <CardTitle data-testid="text-form-title">Nachricht senden</CardTitle>
               </CardHeader>
               <CardContent>
+                {isSubmitted ? (
+                  <div className="text-center py-8" data-testid="success-message">
+                    <div className="flex flex-col items-center space-y-4">
+                      <div className="p-3 bg-green-100 dark:bg-green-900/20 rounded-full">
+                        <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
+                      </div>
+                      <div className="space-y-2">
+                        <h3 className="text-xl font-semibold text-green-800 dark:text-green-200">
+                          Danke!
+                        </h3>
+                        <p className="text-muted-foreground">
+                          Kontaktanfrage erhalten. Wir melden uns bald bei Ihnen.
+                        </p>
+                      </div>
+                      <Button 
+                        variant="outline" 
+                        onClick={() => setIsSubmitted(false)}
+                        data-testid="button-new-message"
+                      >
+                        Neue Nachricht senden
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
@@ -210,6 +277,7 @@ export default function Contact() {
                     Nachricht senden
                   </Button>
                 </form>
+                )}
               </CardContent>
             </Card>
           </div>
