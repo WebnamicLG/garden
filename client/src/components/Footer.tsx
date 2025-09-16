@@ -1,6 +1,7 @@
 import { Leaf, Facebook, Instagram, Mail, Phone, Shield, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { ProtectedEmail } from "@/components/ProtectedEmail";
 
 const footerLinks = {
   company: [
@@ -63,7 +64,11 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-2" data-testid="text-footer-email">
                 <Mail className="w-4 h-4" />
-                <span className="text-sm">info@gaertnerei-fritz.de</span>
+                <ProtectedEmail 
+                  email="info@gaertnerei-fritz.de" 
+                  className="text-sm"
+                  data-testid="email-footer-protected"
+                />
               </div>
             </div>
             

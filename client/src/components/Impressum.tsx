@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { useEffect } from "react";
 import { GoogleMap } from "@/components/GoogleMap";
+import { ProtectedEmail } from "@/components/ProtectedEmail";
 
 export default function Impressum() {
   useEffect(() => {
@@ -69,7 +70,10 @@ export default function Impressum() {
                 <div>
                   <h4 className="font-medium mb-1" data-testid="text-email-title">E-Mail:</h4>
                   <p className="text-muted-foreground" data-testid="text-email-address">
-                    info@gaertnerei-fritz.de
+                    <ProtectedEmail 
+                      email="info@gaertnerei-fritz.de"
+                      data-testid="email-impressum-protected"
+                    />
                   </p>
                 </div>
               </div>
