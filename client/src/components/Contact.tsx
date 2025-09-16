@@ -108,8 +108,8 @@ export default function Contact() {
     // Success - show thank you message
     setIsSubmitted(true);
     toast({
-      title: "Danke!",
-      description: "Kontaktanfrage erhalten. Wir melden uns bald bei Ihnen.",
+      title: "Vielen Dank!",
+      description: "Wir haben Ihre Anfrage erhalten.",
       duration: 5000
     });
     
@@ -219,10 +219,10 @@ export default function Contact() {
                       </div>
                       <div className="space-y-2">
                         <h3 className="text-xl font-semibold text-green-800 dark:text-green-200">
-                          Danke!
+                          Vielen Dank!
                         </h3>
                         <p className="text-muted-foreground">
-                          Kontaktanfrage erhalten. Wir melden uns bald bei Ihnen.
+                          Wir haben Ihre Anfrage erhalten.
                         </p>
                       </div>
                       <Button 
