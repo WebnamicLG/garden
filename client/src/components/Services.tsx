@@ -62,7 +62,7 @@ export default function Services() {
                   className="hover-elevate"
                   data-testid={`card-service-${service.id}`}
                 >
-                  <CardHeader className="flex flex-row items-start space-y-0 gap-4">
+                  <CardHeader className="flex flex-row items-start space-y-0 gap-4 bg-white">
                     <div className="p-3 bg-primary/10 rounded-lg">
                       <IconComponent className="w-6 h-6 text-primary" />
                     </div>
