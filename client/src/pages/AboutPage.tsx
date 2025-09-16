@@ -344,7 +344,7 @@ export default function AboutPage() {
               
               return (
                 <Card key={index} className="hover-elevate overflow-hidden" data-testid={`card-member-${index}`}>
-                  <div className="relative h-48">
+                  <div className="relative h-64">
                     <OptimizedImage 
                       src={member.image} 
                       alt={member.name}
