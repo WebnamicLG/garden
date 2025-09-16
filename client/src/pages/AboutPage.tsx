@@ -14,9 +14,16 @@ import {
   TreePine,
   Flower,
   Phone,
-  Mail
+  Mail,
+  Calendar,
+  Scissors,
+  Palette,
+  GraduationCap,
+  Shield
 } from "lucide-react";
 import { useEffect } from "react";
+import { OptimizedImage } from "@/components/OptimizedImage";
+import { useLocation } from "wouter";
 
 import greenhouseImage from "@assets/generated_images/Greenhouse_interior_hero_image_99425e7f.png";
 import treeNurseryImage from "@assets/generated_images/Tree_nursery_display_5dd513d6.png";
@@ -25,28 +32,70 @@ import herbGardenImage from "@assets/generated_images/Fresh_herb_garden_display_
 
 const teamMembers = [
   {
-    name: "Fritz Müller",
-    role: "Gründer & Geschäftsführer",
+    name: "Klaus Fritz",
+    position: "Geschäftsführer & Gründer",
     experience: "35+ Jahre",
-    specialization: "Gartenplanung & Baumschule",
+    specialties: ["Unternehmensführung", "Gartenplanung", "Kundenkontakt"],
+    description: "Gründer der Gärtnerei Fritz mit einer Leidenschaft für nachhaltige Gartengestaltung und persönlichen Kundenservice.",
+    qualifications: ["Gärtnermeister", "Betriebswirt", "Nachhaltigkeits-Zertifikat"],
     image: treeNurseryImage,
-    description: "Fritz gründete die Gärtnerei 1988 mit der Vision, Menschen zu helfen, ihre grüne Träume zu verwirklichen."
+    phone: "+49 123 456 789",
+    icon: Award
   },
   {
-    name: "Maria Müller",
-    role: "Pflanzenexpertin",
-    experience: "30+ Jahre",
-    specialization: "Zimmerpflanzen & Kräuter",
-    image: herbGardenImage,
-    description: "Maria ist unsere Expertin für alle Fragen rund um Pflanzenpflege und biologisches Gärtnern."
-  },
-  {
-    name: "Thomas Schmidt",
-    role: "Landschaftsarchitekt",
-    experience: "15+ Jahre",
-    specialization: "Gartengestaltung & Planung",
+    name: "Maria Schneider",
+    position: "Gartenplanerin & Designerin",
+    experience: "12+ Jahre",
+    specialties: ["3D-Visualisierung", "Moderne Gartengestaltung", "Farbkonzepte"],
+    description: "Kreative Gartenplanerin mit Fokus auf innovative und nachhaltige Gartenkonzepte. Expertin für 3D-Visualisierung.",
+    qualifications: ["Landschaftsarchitektin", "3D-Design-Zertifikat", "Nachhaltigkeits-Spezialistin"],
     image: flowerDisplayImage,
-    description: "Thomas verwandelt Ihre Gartenwünsche in durchdachte, nachhaltige Landschaftskonzepte."
+    phone: "+49 123 456 790",
+    icon: Palette
+  },
+  {
+    name: "Thomas Müller",
+    position: "Landschaftsbau-Meister",
+    experience: "18+ Jahre",
+    specialties: ["Hardscaping", "Wasserspiele", "Terrassenbau"],
+    description: "Erfahrener Landschaftsbau-Meister mit Expertise in komplexen Bauprojekten und handwerklicher Perfektion.",
+    qualifications: ["Landschaftsbau-Meister", "Naturstein-Spezialist", "Wasserbau-Zertifikat"],
+    image: treeNurseryImage,
+    phone: "+49 123 456 791",
+    icon: Scissors
+  },
+  {
+    name: "Sarah Weber",
+    position: "Pflanzenspezialistin",
+    experience: "8+ Jahre",
+    specialties: ["Pflanzenzucht", "Bio-Anbau", "Schädlingsbekämpfung"],
+    description: "Botanikerin und Pflanzenspezialistin mit umfassendem Wissen über heimische und exotische Pflanzenarten.",
+    qualifications: ["Diplom-Biologin", "Bio-Zertifizierung", "Pflanzenschutz-Sachkunde"],
+    image: herbGardenImage,
+    phone: "+49 123 456 792",
+    icon: Sprout
+  },
+  {
+    name: "Michael König",
+    position: "Baumpflege-Experte",
+    experience: "15+ Jahre",
+    specialties: ["Baumschnitt", "Baumpflege", "Gefahrenbaumfällung"],
+    description: "Zertifizierter Baumpfleger mit Spezialisierung auf Altbaumerhaltung und professionelle Baumpflegemaßnahmen.",
+    qualifications: ["Zertifizierter Baumpfleger", "Motorsägen-Führerschein", "Seilklettertechnik"],
+    image: treeNurseryImage,
+    phone: "+49 123 456 793",
+    icon: TreePine
+  },
+  {
+    name: "Lisa Hoffmann",
+    position: "Kundenberaterin",
+    experience: "6+ Jahre",
+    specialties: ["Kundenbetreuung", "Pflanzenberatung", "Verkauf"],
+    description: "Freundliche und kompetente Kundenberaterin mit großem Wissen über Pflanzen und Gartenbedarf.",
+    qualifications: ["Gärtnerin", "Verkaufstraining", "Kundenservice-Zertifikat"],
+    image: flowerDisplayImage,
+    phone: "+49 123 456 794",
+    icon: Heart
   }
 ];
 
@@ -105,26 +154,53 @@ const achievements = [
   {
     number: "35+",
     label: "Jahre Erfahrung",
-    icon: Clock
+    description: "Seit 1990 verwurzelt in Lüneburg",
+    icon: Calendar
   },
   {
-    number: "5000+",
+    number: "1000+",
     label: "Zufriedene Kunden",
+    description: "Erfolgreich realisierte Projekte",
     icon: Users
   },
   {
-    number: "500+",
-    label: "Gartenprojekte",
-    icon: Sprout
+    number: "15",
+    label: "Team-Mitglieder",
+    description: "Erfahrene Garten-Experten",
+    icon: Heart
   },
   {
-    number: "15",
-    label: "Mitarbeiter",
-    icon: Heart
+    number: "500+",
+    label: "Pflanzenarten",
+    description: "Vielfältige Auswahl im Sortiment",
+    icon: Flower
+  }
+];
+
+const certifications = [
+  {
+    title: "Bio-Zertifizierung",
+    authority: "DE-ÖKO-001",
+    description: "Zertifizierter Bio-Anbau nach EU-Standards",
+    icon: Leaf
+  },
+  {
+    title: "Meisterbetrieb",
+    authority: "Handwerkskammer Lüneburg",
+    description: "Anerkannter Meisterbetrieb für Garten- und Landschaftsbau",
+    icon: Award
+  },
+  {
+    title: "Nachhaltigkeit",
+    authority: "Umweltzertifikat",
+    description: "Ausgezeichnet für nachhaltige Geschäftspraktiken",
+    icon: Shield
   }
 ];
 
 export default function AboutPage() {
+  const [, setLocation] = useLocation();
+
   useEffect(() => {
     document.title = "Über uns | Gärtnerei Fritz";
     const metaDescription = document.querySelector('meta[name="description"]');
@@ -177,21 +253,28 @@ export default function AboutPage() {
       {/* Achievements Section */}
       <section className="py-16 bg-card" data-testid="section-achievements">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {achievements.map((achievement, index) => {
               const IconComponent = achievement.icon;
               return (
-                <div key={index} className="text-center" data-testid={`stat-${index}`}>
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <IconComponent className="w-8 h-8 text-primary" />
-                  </div>
-                  <div className="text-3xl font-bold text-card-foreground mb-2" data-testid={`number-${index}`}>
-                    {achievement.number}
-                  </div>
-                  <div className="text-sm text-muted-foreground" data-testid={`label-${index}`}>
-                    {achievement.label}
-                  </div>
-                </div>
+                <Card key={index} className="text-center hover-elevate" data-testid={`card-stat-${index}`}>
+                  <CardHeader>
+                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <IconComponent className="w-8 h-8 text-primary" />
+                    </div>
+                    <div className="text-4xl font-bold text-primary" data-testid={`stat-number-${index}`}>
+                      {achievement.number}
+                    </div>
+                    <CardTitle className="text-lg" data-testid={`stat-label-${index}`}>
+                      {achievement.label}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground text-sm" data-testid={`stat-desc-${index}`}>
+                      {achievement.description}
+                    </p>
+                  </CardContent>
+                </Card>
               );
             })}
           </div>
@@ -247,48 +330,115 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {teamMembers.map((member, index) => (
-              <Card key={index} className="hover-elevate overflow-hidden" data-testid={`card-team-${index}`}>
-                <div className="relative h-64">
-                  <img 
-                    src={member.image} 
-                    alt={`${member.name} - ${member.role}`}
-                    className="w-full h-full object-cover"
-                    data-testid={`img-team-${index}`}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                  <div className="absolute bottom-4 left-4 text-white">
-                    <h3 className="text-xl font-bold" data-testid={`name-${index}`}>
-                      {member.name}
-                    </h3>
-                    <p className="text-sm opacity-90" data-testid={`role-${index}`}>
-                      {member.role}
-                    </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {teamMembers.map((member, index) => {
+              const IconComponent = member.icon;
+              
+              return (
+                <Card key={index} className="hover-elevate overflow-hidden" data-testid={`card-member-${index}`}>
+                  <div className="relative h-48">
+                    <OptimizedImage 
+                      src={member.image} 
+                      alt={member.name}
+                      width={300}
+                      height={200}
+                      className="w-full h-full object-cover"
+                      data-testid={`img-member-${index}`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    <div className="absolute top-4 right-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-medium">
+                      {member.experience}
+                    </div>
+                    <div className="absolute bottom-4 left-4 text-white">
+                      <IconComponent className="w-8 h-8 mb-2" />
+                      <h3 className="text-lg font-bold" data-testid={`name-${index}`}>
+                        {member.name}
+                      </h3>
+                      <p className="text-sm opacity-90">{member.position}</p>
+                    </div>
                   </div>
-                </div>
-                <CardContent className="p-6">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <Badge variant="outline" className="text-xs">
-                        {member.experience}
-                      </Badge>
-                      <Badge variant="secondary" className="text-xs">
-                        <Star className="w-3 h-3 mr-1" />
-                        Experte
-                      </Badge>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-sm text-primary mb-1">Spezialisierung:</h4>
-                      <p className="text-sm text-muted-foreground">{member.specialization}</p>
-                    </div>
-                    <p className="text-sm text-muted-foreground" data-testid={`desc-${index}`}>
+                  
+                  <CardContent className="p-6">
+                    <p className="text-muted-foreground mb-4 text-sm" data-testid={`desc-${index}`}>
                       {member.description}
                     </p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+                    
+                    <div className="space-y-3 mb-4">
+                      <div>
+                        <h4 className="font-semibold text-sm text-primary mb-2">Spezialisierungen:</h4>
+                        <div className="flex flex-wrap gap-1">
+                          {member.specialties.map((specialty, specialtyIndex) => (
+                            <Badge key={specialtyIndex} variant="outline" className="text-xs">
+                              {specialty}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                      
+                      <div>
+                        <h4 className="font-semibold text-sm text-primary mb-2">Qualifikationen:</h4>
+                        <div className="space-y-1">
+                          {member.qualifications.map((qualification, qualIndex) => (
+                            <div key={qualIndex} className="flex items-center text-xs">
+                              <CheckCircle className="w-3 h-3 text-green-600 mr-2" />
+                              <span>{qualification}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="flex gap-2">
+                      <a href={`tel:${member.phone}`} className="flex-1">
+                        <Button variant="outline" size="sm" className="w-full" data-testid={`button-call-${index}`}>
+                          <Phone className="w-4 h-4 mr-2" />
+                          Anrufen
+                        </Button>
+                      </a>
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Certifications */}
+      <section className="py-16 bg-card" data-testid="section-certifications">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-card-foreground mb-4" data-testid="text-cert-title">
+              Zertifizierungen & Auszeichnungen
+            </h2>
+            <p className="text-lg text-muted-foreground" data-testid="text-cert-subtitle">
+              Anerkannte Qualität durch offizielle Zertifizierungen
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            {certifications.map((cert, index) => {
+              const IconComponent = cert.icon;
+              
+              return (
+                <Card key={index} className="text-center hover-elevate" data-testid={`card-cert-${index}`}>
+                  <CardHeader>
+                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <IconComponent className="w-8 h-8 text-primary" />
+                    </div>
+                    <CardTitle className="text-lg" data-testid={`cert-title-${index}`}>
+                      {cert.title}
+                    </CardTitle>
+                    <div className="text-sm text-primary font-medium">{cert.authority}</div>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground text-sm" data-testid={`cert-desc-${index}`}>
+                      {cert.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -372,10 +522,10 @@ export default function AboutPage() {
               size="lg" 
               className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
               data-testid="button-about-contact"
-              onClick={() => console.log('Contact about clicked')}
+              onClick={() => setLocation('/kontakt')}
             >
               <Mail className="w-5 h-5 mr-2" />
-              Nachricht senden
+              Kontakt aufnehmen
             </Button>
           </div>
           

@@ -5,8 +5,7 @@ import { ProtectedEmail } from "@/components/ProtectedEmail";
 
 const footerLinks = {
   company: [
-    { label: "Über uns", href: "#about" },
-    { label: "Team", href: "/team" }
+    { label: "Über uns", href: "/about" }
   ],
   services: [
     { label: "Gartenplanung", href: "/services/gartenplanung" },

@@ -21,7 +21,6 @@ import GartenplanungPage from "@/pages/GartenplanungPage";
 import LandschaftsbauPage from "@/pages/LandschaftsbauPage";
 import PflanzenpflegePage from "@/pages/PflanzenpflegePage";
 import BeratungPage from "@/pages/BeratungPage";
-import TeamPage from "@/pages/TeamPage";
 
 function ScrollToTopOnRouteChange() {
   const [location] = useLocation();
@@ -61,7 +60,6 @@ function Router() {
       <Route path="/services/landschaftsbau" component={LandschaftsbauPage} />
       <Route path="/services/pflanzenpflege" component={PflanzenpflegePage} />
       <Route path="/services/beratung" component={BeratungPage} />
-      <Route path="/team" component={TeamPage} />
       <Route path="/about" component={AboutPage} />
       <Route path="/kontakt" component={KontaktPage} />
       <Route path="/impressum" component={Impressum} />
