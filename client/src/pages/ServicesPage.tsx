@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Scissors, Users, Truck, MessageCircle, CheckCircle, ArrowRight, Star, Calendar, Phone, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Link } from "wouter";
 
 import landscapingImage from "@assets/generated_images/Landscaping_service_image_586a28e6.png";
 
@@ -269,18 +270,31 @@ export default function ServicesPage() {
                         </div>
                       )}
                       
-                      <Button 
-                        variant="outline" 
-                        className="w-full mt-4"
-                        data-testid={`button-request-${service.id}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          console.log(`Request ${service.title} clicked`);
-                        }}
-                      >
-                        Anfrage stellen
-                        <ArrowRight className="w-4 h-4 ml-2" />
-                      </Button>
+                      {service.id === 'landscaping' ? (
+                        <Link href="/services/gartenplanung" onClick={(e) => e.stopPropagation()}>
+                          <Button 
+                            variant="outline" 
+                            className="w-full mt-4"
+                            data-testid={`button-request-${service.id}`}
+                          >
+                            Mehr zur Gartenplanung
+                            <ArrowRight className="w-4 h-4 ml-2" />
+                          </Button>
+                        </Link>
+                      ) : (
+                        <Button 
+                          variant="outline" 
+                          className="w-full mt-4"
+                          data-testid={`button-request-${service.id}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            console.log(`Request ${service.title} clicked`);
+                          }}
+                        >
+                          Anfrage stellen
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </Card>

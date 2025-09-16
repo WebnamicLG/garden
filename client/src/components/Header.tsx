@@ -1,5 +1,11 @@
-import { Menu, Phone, Leaf } from "lucide-react";
+import { Menu, Phone, Leaf, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { 
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Link } from "wouter";
 
 export default function Header() {
@@ -28,9 +34,24 @@ export default function Header() {
               <Link href="/pflanzen" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-plants">
                 Pflanzen
               </Link>
-              <Link href="/services" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-services">
-                Services
-              </Link>
+              <DropdownMenu>
+                <DropdownMenuTrigger className="flex items-center gap-1 hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="dropdown-services">
+                  Services
+                  <ChevronDown className="w-4 h-4" />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="bg-background text-foreground border shadow-lg">
+                  <DropdownMenuItem asChild>
+                    <Link href="/services" className="flex w-full cursor-pointer" data-testid="link-services-overview">
+                      Service-Übersicht
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/services/gartenplanung" className="flex w-full cursor-pointer" data-testid="link-gartenplanung">
+                      Gartenplanung
+                    </Link>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Link href="/about" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-about">
                 Über uns
               </Link>
