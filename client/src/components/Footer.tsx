@@ -33,11 +33,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Company Info */}
           <div className="lg:col-span-2">
-            <button 
+            <Link 
+              href="/"
               className="flex items-center space-x-2 mb-4 hover-elevate px-2 py-1 rounded-md transition-all"
               onClick={() => {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
-                console.log('Footer logo clicked - scrolling to top');
+                console.log('Footer logo clicked - navigating to home and scrolling to top');
               }}
               data-testid="button-footer-logo"
             >
@@ -45,7 +46,7 @@ export default function Footer() {
               <h3 className="text-2xl font-bold" data-testid="text-footer-logo">
                 Gärtnerei Fritz
               </h3>
-            </button>
+            </Link>
             <p className="text-primary-foreground/80 mb-6 max-w-md" data-testid="text-footer-description">
               Ihr Partner für wunderschöne Gärten seit über 30 Jahren. 
               Nachhaltigkeit, Qualität und persönliche Beratung stehen bei uns im Mittelpunkt.
