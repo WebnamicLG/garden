@@ -60,6 +60,11 @@ export default function Header() {
                       Pflanzenpflege
                     </Link>
                   </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/services/beratung" className="flex w-full cursor-pointer" data-testid="link-beratung">
+                      Beratung
+                    </Link>
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
               <Link href="/about" className="hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="link-about">
