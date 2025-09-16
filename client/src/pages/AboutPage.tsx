@@ -528,32 +528,6 @@ export default function AboutPage() {
               Kontakt aufnehmen
             </Button>
           </div>
-          
-          <div className="mt-8 pt-8 border-t border-primary-foreground/20">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
-              <div>
-                <h4 className="font-semibold mb-2">Adresse</h4>
-                <p className="text-primary-foreground/80">
-                  Vor dem Bardowicker Tore 6a<br />
-                  21339 Lüneburg
-                </p>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-2">Öffnungszeiten</h4>
-                <p className="text-primary-foreground/80">
-                  Mo-Fr: 8:00-18:00<br />
-                  Sa: 8:00-16:00 | So: 10:00-14:00
-                </p>
-              </div>
-              <div>
-                <h4 className="font-semibold mb-2">Kontakt</h4>
-                <p className="text-primary-foreground/80">
-                  Telefon: <a href="tel:+49123456789" className="hover:underline">+49 123 456 789</a><br />
-                  E-Mail: <a href="mailto:info@gaertnerei-fritz.de" className="hover:underline">info@gaertnerei-fritz.de</a>
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
     </div>
