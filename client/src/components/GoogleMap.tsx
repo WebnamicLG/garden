@@ -67,12 +67,20 @@ export function GoogleMap({ address, className = "w-full h-64" }: GoogleMapProps
     };
 
     const initializeMap = () => {
-      if (!mapRef.current || !window.google) return;
+      if (!mapRef.current || !window.google) {
+        console.error('Map ref or Google Maps not available');
+        return;
+      }
 
+      console.log('Initializing map with address:', address);
       const geocoder = new window.google.maps.Geocoder();
       
       geocoder.geocode({ address }, (results: any, status: any) => {
+        console.log('Geocode status:', status, 'Results:', results);
+        
         if (status === 'OK' && results[0]) {
+          console.log('Geocoding successful, creating map');
+          
           const map = new window.google.maps.Map(mapRef.current, {
             center: results[0].geometry.location,
             zoom: 15,
@@ -101,6 +109,7 @@ export function GoogleMap({ address, className = "w-full h-64" }: GoogleMapProps
           });
 
           mapInstanceRef.current = map;
+          console.log('Map created successfully');
 
           // Create single marker with custom icon and click handler
           const marker = new window.google.maps.Marker({
@@ -132,11 +141,13 @@ export function GoogleMap({ address, className = "w-full h-64" }: GoogleMapProps
             infoWindow.open(map, marker);
           });
 
+          console.log('Map initialization complete');
           // Set loading to false only after successful map creation
           setIsLoading(false);
         } else {
           console.error('Geocode was not successful for the following reason: ' + status);
-          setError('Adresse konnte nicht gefunden werden');
+          console.error('Geocode results:', results);
+          setError(`Adresse konnte nicht gefunden werden (${status})`);
           setIsLoading(false);
         }
       });
