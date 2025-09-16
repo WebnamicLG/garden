@@ -32,7 +32,10 @@ export function GoogleMap({ address, className = "w-full h-64" }: GoogleMapProps
 
         if (window.google && window.google.maps) {
           console.log('Google Maps already loaded, initializing map');
-          initializeMap();
+          // Use setTimeout to ensure the DOM element is ready
+          setTimeout(() => {
+            initializeMap();
+          }, 100);
           return;
         }
 
@@ -66,9 +69,26 @@ export function GoogleMap({ address, className = "w-full h-64" }: GoogleMapProps
       }
     };
 
-    const initializeMap = () => {
-      if (!mapRef.current || !window.google) {
-        console.error('Map ref or Google Maps not available');
+    const initializeMap = (retryCount = 0) => {
+      if (!mapRef.current) {
+        if (retryCount < 10) {
+          console.log(`Map ref not available - retrying ${retryCount + 1}/10`);
+          setTimeout(() => {
+            initializeMap(retryCount + 1);
+          }, 100);
+          return;
+        } else {
+          console.error('Map ref not available after 10 retries - giving up');
+          setError('Karte konnte nicht geladen werden');
+          setIsLoading(false);
+          return;
+        }
+      }
+      
+      if (!window.google) {
+        console.error('Google Maps not available');
+        setError('Google Maps konnte nicht geladen werden');
+        setIsLoading(false);
         return;
       }
 
@@ -163,38 +183,39 @@ export function GoogleMap({ address, className = "w-full h-64" }: GoogleMapProps
     };
   }, [address]);
 
-  if (error) {
-    return (
-      <div 
-        className={`${className} flex items-center justify-center bg-muted rounded-lg border`}
-        data-testid="google-map-error"
-      >
-        <div className="text-center text-muted-foreground">
-          <p>{error}</p>
-          <p className="text-sm mt-1">{address}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (isLoading) {
-    return (
-      <div 
-        className={`${className} flex items-center justify-center bg-muted rounded-lg border`}
-        data-testid="google-map-loading"
-      >
-        <div className="text-center text-muted-foreground">
-          <p>Karte wird geladen...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div 
-      ref={mapRef} 
-      className={className}
-      data-testid="google-map"
-    />
+    <div className={`relative ${className}`}>
+      {/* Always render the map container so ref is available */}
+      <div 
+        ref={mapRef} 
+        className="w-full h-full"
+        data-testid="google-map"
+      />
+      
+      {/* Loading overlay */}
+      {isLoading && (
+        <div 
+          className="absolute inset-0 flex items-center justify-center bg-muted/80 rounded-lg border backdrop-blur-sm"
+          data-testid="google-map-loading"
+        >
+          <div className="text-center text-muted-foreground">
+            <p>Karte wird geladen...</p>
+          </div>
+        </div>
+      )}
+      
+      {/* Error overlay */}
+      {error && (
+        <div 
+          className="absolute inset-0 flex items-center justify-center bg-muted/80 rounded-lg border backdrop-blur-sm"
+          data-testid="google-map-error"
+        >
+          <div className="text-center text-muted-foreground">
+            <p>{error}</p>
+            <p className="text-sm mt-1">{address}</p>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
