@@ -33,7 +33,7 @@ export default function About() {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-foreground mb-4" data-testid="text-about-title">
-            Über die Grüne Oase
+            Über Gärtnerei Fritz
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-about-subtitle">
             Seit über 30 Jahren sind wir Ihr vertrauensvoller Partner für alle Gartenfragen. 
