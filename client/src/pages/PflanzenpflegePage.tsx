@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
+import { OptimizedImage } from "@/components/OptimizedImage";
 
 import plantCareImage from "@assets/generated_images/Landscaping_service_image_586a28e6.png";
 import treeNurseryImage from "@assets/generated_images/Tree_nursery_display_5dd513d6.png";

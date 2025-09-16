@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Scissors, Users, Truck, MessageCircle, CheckCircle, ArrowRight, Star, Calendar, Phone, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
+import { OptimizedImage } from "@/components/OptimizedImage";
 
 import landscapingImage from "@assets/generated_images/Landscaping_service_image_586a28e6.png";
 
@@ -193,9 +194,11 @@ export default function ServicesPage() {
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2">
                     <div className="relative h-64 md:h-auto">
-                      <img 
+                      <OptimizedImage 
                         src={service.image} 
                         alt={service.title}
+                        width={400}
+                        height={300}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         data-testid={`img-service-${service.id}`}
                       />

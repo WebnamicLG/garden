@@ -23,6 +23,7 @@ import {
   Shield
 } from "lucide-react";
 import { useEffect } from "react";
+import { OptimizedImage } from "@/components/OptimizedImage";
 
 import teamHeroImage from "@assets/generated_images/Landscaping_service_image_586a28e6.png";
 import treeNurseryImage from "@assets/generated_images/Tree_nursery_display_5dd513d6.png";
@@ -193,9 +194,12 @@ export default function TeamPage() {
       {/* Hero Section */}
       <section className="relative py-20" data-testid="section-team-hero">
         <div className="absolute inset-0 z-0">
-          <img 
+          <OptimizedImage 
             src={teamHeroImage} 
             alt="Team der Gärtnerei Fritz"
+            width={1200}
+            height={600}
+            priority={true}
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/60"></div>
@@ -247,9 +251,11 @@ export default function TeamPage() {
               return (
                 <Card key={index} className="hover-elevate overflow-hidden" data-testid={`card-member-${index}`}>
                   <div className="relative h-48">
-                    <img 
+                    <OptimizedImage 
                       src={member.image} 
                       alt={member.name}
+                      width={300}
+                      height={200}
                       className="w-full h-full object-cover"
                       data-testid={`img-member-${index}`}
                     />
