@@ -96,7 +96,7 @@ export default function Services() {
                     
                     <Link href="/services">
                       <Button 
-                        variant="outline" 
+                        variant="default" 
                         size="sm"
                         data-testid={`button-request-${service.id}`}
                       >
