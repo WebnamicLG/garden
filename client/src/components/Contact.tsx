@@ -141,7 +141,13 @@ export default function Contact() {
                             className="text-sm text-muted-foreground"
                             data-testid={`text-contact-detail-${index}-${detailIndex}`}
                           >
-                            {detail}
+                            {index === 0 && detailIndex === 0 ? (
+                              <a href="tel:+49123456789" className="hover:underline transition-colors">
+                                {detail}
+                              </a>
+                            ) : (
+                              detail
+                            )}
                           </p>
                         ))}
                       </div>
