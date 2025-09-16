@@ -1,0 +1,64 @@
+import { Button } from "@/components/ui/button";
+import { Leaf, Heart, Star } from "lucide-react";
+import greenhouseImage from "@assets/generated_images/Greenhouse_interior_hero_image_99425e7f.png";
+
+export default function Hero() {
+  return (
+    <section 
+      className="relative h-[600px] flex items-center justify-center text-center bg-cover bg-center"
+      style={{
+        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${greenhouseImage})`
+      }}
+      data-testid="section-hero"
+    >
+      <div className="container mx-auto px-4 text-white">
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-5xl md:text-7xl font-bold mb-6" data-testid="text-hero-title">
+            Willkommen in der Grünen Oase
+          </h1>
+          <p className="text-xl md:text-2xl mb-8 text-cream-white/90" data-testid="text-hero-subtitle">
+            Ihre Gärtnerei für wunderschöne Pflanzen, professionelle Gartenberatung 
+            und nachhaltige Landschaftsgestaltung seit über 30 Jahren.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <Button 
+              size="lg" 
+              variant="secondary"
+              className="bg-white/90 text-primary hover:bg-white backdrop-blur-sm"
+              data-testid="button-explore-plants"
+              onClick={() => console.log('Explore plants clicked')}
+            >
+              <Leaf className="w-5 h-5 mr-2" />
+              Pflanzen entdecken
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="border-white/50 text-white hover:bg-white/10 backdrop-blur-sm"
+              data-testid="button-consultation"
+              onClick={() => console.log('Consultation clicked')}
+            >
+              Beratung buchen
+            </Button>
+          </div>
+          
+          <div className="flex flex-wrap justify-center gap-8 text-sm">
+            <div className="flex items-center space-x-2" data-testid="feature-quality">
+              <Star className="w-5 h-5 text-yellow-400" />
+              <span>Premium Qualität</span>
+            </div>
+            <div className="flex items-center space-x-2" data-testid="feature-sustainability">
+              <Heart className="w-5 h-5 text-red-400" />
+              <span>Nachhaltig & Regional</span>
+            </div>
+            <div className="flex items-center space-x-2" data-testid="feature-experience">
+              <Leaf className="w-5 h-5 text-green-400" />
+              <span>30+ Jahre Erfahrung</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
