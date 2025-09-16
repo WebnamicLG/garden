@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 export default function Header() {
   return (
-    <header className="bg-primary text-primary-foreground shadow-sm">
+    <header className="sticky top-0 z-50 bg-primary text-primary-foreground shadow-sm backdrop-blur-sm">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-8">
