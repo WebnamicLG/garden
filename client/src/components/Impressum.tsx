@@ -65,7 +65,9 @@ export default function Impressum() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <h4 className="font-medium mb-1" data-testid="text-phone-title">Telefon:</h4>
-                  <p className="text-muted-foreground" data-testid="text-phone-number">+49 123 456 789</p>
+                  <p className="text-muted-foreground" data-testid="text-phone-number">
+                    <a href="tel:+49123456789" className="hover:underline">+49 123 456 789</a>
+                  </p>
                 </div>
                 <div>
                   <h4 className="font-medium mb-1" data-testid="text-email-title">E-Mail:</h4>
