@@ -1,25 +1,21 @@
 /**
- * Email encryption utilities to protect email addresses from crawlers
+ * Email protection utilities to display emails normally while protecting from crawlers
  */
 
 /**
- * Encrypts an email address by replacing @ and . characters
- * @param email - The email address to encrypt
- * @returns Encrypted email string
+ * Encodes an email address to Base64 for crawler protection
+ * @param email - The email address to encode
+ * @returns Base64 encoded email string
  */
-export function encryptEmail(email: string): string {
-  return email
-    .replace('@', '[at]')
-    .replace(/\./g, '[dot]');
+export function encodeEmail(email: string): string {
+  return btoa(email);
 }
 
 /**
- * Decrypts an email address by restoring @ and . characters
- * @param encryptedEmail - The encrypted email string
+ * Decodes a Base64 email address
+ * @param encodedEmail - The Base64 encoded email string
  * @returns Original email address
  */
-export function decryptEmail(encryptedEmail: string): string {
-  return encryptedEmail
-    .replace('[at]', '@')
-    .replace(/\[dot\]/g, '.');
+export function decodeEmail(encodedEmail: string): string {
+  return atob(encodedEmail);
 }

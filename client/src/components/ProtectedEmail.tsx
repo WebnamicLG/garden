@@ -1,4 +1,5 @@
-import { encryptEmail } from "@/lib/email-utils";
+import { useEffect, useState } from "react";
+import { encodeEmail, decodeEmail } from "@/lib/email-utils";
 
 interface ProtectedEmailProps {
   email: string;
@@ -13,7 +14,13 @@ export function ProtectedEmail({
   onClick, 
   'data-testid': testId 
 }: ProtectedEmailProps) {
-  const encryptedEmail = encryptEmail(email);
+  const [displayEmail, setDisplayEmail] = useState('');
+  const encodedEmail = encodeEmail(email);
+  
+  useEffect(() => {
+    // Decode and display email after component mounts (client-side only)
+    setDisplayEmail(decodeEmail(encodedEmail));
+  }, [encodedEmail]);
   
   const handleClick = () => {
     // Copy real email to clipboard when clicked
@@ -38,8 +45,9 @@ export function ProtectedEmail({
       onClick={handleClick}
       title="Klicken zum Kopieren der E-Mail-Adresse"
       data-testid={testId}
+      data-encoded={encodedEmail}
     >
-      {encryptedEmail}
+      {displayEmail || 'E-Mail laden...'}
     </span>
   );
 }

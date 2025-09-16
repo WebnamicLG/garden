@@ -7,7 +7,7 @@ import { Phone, Mail, MapPin, Clock, CheckCircle } from "lucide-react";
 import { useState } from "react";
 import { GoogleMap } from "@/components/GoogleMap";
 import { useToast } from "@/hooks/use-toast";
-import { encryptEmail } from "@/lib/email-utils";
+import { encodeEmail } from "@/lib/email-utils";
 
 const contactInfo = [
   {
@@ -19,7 +19,7 @@ const contactInfo = [
   {
     icon: Mail,
     title: "E-Mail",
-    details: [encryptEmail("info@gaertnerei-fritz.de"), "Antwort binnen 24h"],
+    details: ["info[at]gaertnerei-fritz[dot]de", "Antwort binnen 24h"],
     action: "E-Mail senden"
   },
   {
