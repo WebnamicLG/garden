@@ -83,9 +83,11 @@ export default function Header() {
               <span>+49 123 456 789</span>
             </a>
             
-            <Button variant="secondary" size="sm" data-testid="button-contact">
-              Beratung anfragen
-            </Button>
+            <Link href="/kontakt">
+              <Button variant="secondary" size="sm" data-testid="button-contact">
+                Beratung anfragen
+              </Button>
+            </Link>
             
             <Button 
               variant="ghost" 
