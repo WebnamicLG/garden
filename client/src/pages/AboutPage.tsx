@@ -269,7 +269,7 @@ export default function AboutPage() {
                       {achievement.label}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="bg-white">
                     <p className="text-muted-foreground text-sm" data-testid={`stat-desc-${index}`}>
                       {achievement.description}
                     </p>
