@@ -4,6 +4,9 @@ import { storage } from "./storage";
 import { contactFormSchema } from "@shared/schema";
 import { sendContactFormEmail } from "./sendgrid";
 import { fromZodError } from "zod-validation-error";
+import { uploadSingle, uploadMultiple } from "./upload";
+import { cloudinary, uploadImage, getOptimizedUrl, deleteImage } from "./cloudinary";
+import { Readable } from "stream";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Google Maps API key endpoint
@@ -55,6 +58,146 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Contact form error:", error);
       res.status(500).json({ 
         message: "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es später erneut." 
+      });
+    }
+  });
+
+  // Image upload endpoint (single image)
+  app.post("/api/upload/image", uploadSingle, async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({ message: "Keine Datei hochgeladen" });
+      }
+
+      // Convert buffer to stream for Cloudinary upload
+      const stream = Readable.from(req.file.buffer);
+      
+      // Upload to Cloudinary using stream
+      const uploadResult = await new Promise((resolve, reject) => {
+        const uploadStream = cloudinary.uploader.upload_stream(
+          {
+            resource_type: 'image',
+            folder: 'gaertnerei-fritz', // Organize uploads in a folder
+            use_filename: true,
+            unique_filename: true,
+          },
+          (error, result) => {
+            if (error) reject(error);
+            else resolve(result);
+          }
+        );
+        stream.pipe(uploadStream);
+      });
+
+      res.status(200).json({
+        message: "Bild erfolgreich hochgeladen",
+        url: (uploadResult as any).secure_url,
+        publicId: (uploadResult as any).public_id,
+      });
+
+    } catch (error) {
+      console.error("Image upload error:", error);
+      res.status(500).json({ 
+        message: "Fehler beim Hochladen des Bildes" 
+      });
+    }
+  });
+
+  // Multiple images upload endpoint
+  app.post("/api/upload/images", uploadMultiple, async (req, res) => {
+    try {
+      if (!req.files || !Array.isArray(req.files) || req.files.length === 0) {
+        return res.status(400).json({ message: "Keine Dateien hochgeladen" });
+      }
+
+      const uploadPromises = req.files.map(async (file) => {
+        const stream = Readable.from(file.buffer);
+        
+        return new Promise((resolve, reject) => {
+          const uploadStream = cloudinary.uploader.upload_stream(
+            {
+              resource_type: 'image',
+              folder: 'gaertnerei-fritz',
+              use_filename: true,
+              unique_filename: true,
+            },
+            (error, result) => {
+              if (error) reject(error);
+              else resolve({
+                url: result?.secure_url,
+                publicId: result?.public_id,
+                originalName: file.originalname,
+              });
+            }
+          );
+          stream.pipe(uploadStream);
+        });
+      });
+
+      const results = await Promise.all(uploadPromises);
+
+      res.status(200).json({
+        message: `${results.length} Bilder erfolgreich hochgeladen`,
+        images: results,
+      });
+
+    } catch (error) {
+      console.error("Multiple images upload error:", error);
+      res.status(500).json({ 
+        message: "Fehler beim Hochladen der Bilder" 
+      });
+    }
+  });
+
+  // Get optimized image URL endpoint
+  app.post("/api/images/optimize", (req, res) => {
+    try {
+      const { publicId, width, height, crop, quality } = req.body;
+      
+      if (!publicId) {
+        return res.status(400).json({ message: "Public ID ist erforderlich" });
+      }
+
+      const optimizedUrl = getOptimizedUrl(publicId, {
+        width,
+        height,
+        crop,
+        quality,
+      });
+
+      res.status(200).json({
+        optimizedUrl,
+        publicId,
+      });
+
+    } catch (error) {
+      console.error("Image optimization error:", error);
+      res.status(500).json({ 
+        message: "Fehler bei der Bildoptimierung" 
+      });
+    }
+  });
+
+  // Delete image endpoint
+  app.delete("/api/images/:publicId", async (req, res) => {
+    try {
+      const { publicId } = req.params;
+      
+      if (!publicId) {
+        return res.status(400).json({ message: "Public ID ist erforderlich" });
+      }
+
+      const result = await deleteImage(publicId);
+
+      res.status(200).json({
+        message: "Bild erfolgreich gelöscht",
+        result,
+      });
+
+    } catch (error) {
+      console.error("Image deletion error:", error);
+      res.status(500).json({ 
+        message: "Fehler beim Löschen des Bildes" 
       });
     }
   });
