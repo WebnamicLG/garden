@@ -21,7 +21,7 @@ interface ContactFormData {
   name: string;
   email: string;
   phone?: string;
-  subject: string;
+  subject?: string;
   message: string;
 }
 
@@ -32,13 +32,16 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
   }
   
   try {
-    await mailService.send({
+    const emailData: any = {
       to: params.to,
       from: params.from,
       subject: params.subject,
-      text: params.text,
-      html: params.html,
-    });
+    };
+    
+    if (params.text) emailData.text = params.text;
+    if (params.html) emailData.html = params.html;
+    
+    await mailService.send(emailData);
     return true;
   } catch (error) {
     console.error('SendGrid email error:', error);
@@ -136,7 +139,7 @@ Diese E-Mail wurde automatisch über das Kontaktformular generiert.
   return await sendEmail({
     to: businessEmail,
     from: formData.email,
-    subject: `Kontaktanfrage: ${formData.subject || 'Neue Anfrage von ' + formData.name}`,
+    subject: `Kontaktanfrage: ${formData.subject || ('Neue Anfrage von ' + formData.name)}`,
     text: textContent,
     html: htmlContent,
   });
