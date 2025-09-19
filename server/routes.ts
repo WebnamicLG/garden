@@ -62,8 +62,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Image upload endpoint (single image)
-  app.post("/api/upload/image", uploadSingle, async (req, res) => {
+  // Image upload endpoint (single image) - DISABLED for security
+  // TODO: Enable with proper authentication in production
+  app.post("/api/upload/image", (req, res) => {
+    res.status(503).json({ 
+      message: "Upload-Funktionalität ist derzeit deaktiviert. Kontaktieren Sie den Administrator." 
+    });
+  });
+  
+  // DEVELOPMENT ONLY - Remove in production
+  app.post("/api/dev/upload/image", uploadSingle, async (req, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ message: "Keine Datei hochgeladen" });
@@ -79,7 +87,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
             resource_type: 'image',
             folder: 'gaertnerei-fritz', // Organize uploads in a folder
             use_filename: true,
-            unique_filename: true,
+            unique_filename: false, // Keep consistent naming
           },
           (error, result) => {
             if (error) reject(error);
@@ -103,8 +111,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Multiple images upload endpoint
-  app.post("/api/upload/images", uploadMultiple, async (req, res) => {
+  // Multiple images upload endpoint - DISABLED for security  
+  // TODO: Enable with proper authentication in production
+  app.post("/api/upload/images", (req, res) => {
+    res.status(503).json({ 
+      message: "Upload-Funktionalität ist derzeit deaktiviert. Kontaktieren Sie den Administrator." 
+    });
+  });
+
+  // DEVELOPMENT ONLY - Remove in production
+  app.post("/api/dev/upload/images", uploadMultiple, async (req, res) => {
     try {
       if (!req.files || !Array.isArray(req.files) || req.files.length === 0) {
         return res.status(400).json({ message: "Keine Dateien hochgeladen" });
@@ -119,7 +135,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
               resource_type: 'image',
               folder: 'gaertnerei-fritz',
               use_filename: true,
-              unique_filename: true,
+              unique_filename: false, // Keep consistent naming
             },
             (error, result) => {
               if (error) reject(error);
@@ -178,29 +194,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Delete image endpoint
-  app.delete("/api/images/:publicId", async (req, res) => {
-    try {
-      const { publicId } = req.params;
-      
-      if (!publicId) {
-        return res.status(400).json({ message: "Public ID ist erforderlich" });
-      }
-
-      const result = await deleteImage(publicId);
-
-      res.status(200).json({
-        message: "Bild erfolgreich gelöscht",
-        result,
-      });
-
-    } catch (error) {
-      console.error("Image deletion error:", error);
-      res.status(500).json({ 
-        message: "Fehler beim Löschen des Bildes" 
-      });
-    }
-  });
+  // Delete image endpoint - REMOVED for security
+  // Deleting images should be done through admin interface with proper authentication
+  // app.delete("/api/images/:publicId", ...) - DISABLED
 
   const httpServer = createServer(app);
 

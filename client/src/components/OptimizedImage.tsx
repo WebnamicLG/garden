@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getCloudinaryUrl, isCloudinaryAvailable } from '@/lib/cloudinary-assets';
 
 interface OptimizedImageProps {
   src: string;
@@ -26,43 +27,20 @@ export function OptimizedImage({
   const [imageError, setImageError] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
-  // Generate Cloudinary URL with transformations if Cloudinary is available
+  // Generate optimized URL using Cloudinary mapping system
   const getOptimizedUrl = (originalSrc: string) => {
-    const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
-    
-    // If no Cloudinary config or it's already a full URL, use original
-    if (!cloudName || originalSrc.includes('http') || originalSrc.startsWith('/')) {
-      return originalSrc;
-    }
-
-    // Extract public ID from asset path
-    let publicId = originalSrc;
-    if (originalSrc.includes('@assets/')) {
-      // Handle @assets imports - extract filename without extension
-      const filename = originalSrc.split('/').pop();
-      if (filename) {
-        publicId = `gaertnerei-fritz/${filename.replace(/\.(jpg|jpeg|png|webp)$/i, '')}`;
-      }
-    }
-
-    let transformations = `f_auto,q_${quality}`;
-    
-    if (width) {
-      transformations += `,w_${width}`;
-    }
-    if (height) {
-      transformations += `,h_${height}`;
-    }
-    if (crop) {
-      transformations += `,c_${crop}`;
+    // Use the new mapping system which handles Vite-resolved imports correctly
+    if (isCloudinaryAvailable()) {
+      return getCloudinaryUrl(originalSrc, {
+        width,
+        height,
+        crop,
+        quality,
+      });
     }
     
-    // Add auto gravity for better cropping
-    if (crop === 'auto' || crop === 'fill') {
-      transformations += ',g_auto';
-    }
-
-    return `https://res.cloudinary.com/${cloudName}/image/upload/${transformations}/${publicId}`;
+    // Fallback to original if Cloudinary not available
+    return originalSrc;
   };
 
   const handleImageLoad = () => {
@@ -70,10 +48,23 @@ export function OptimizedImage({
   };
 
   const handleImageError = () => {
+    // If Cloudinary URL fails, try falling back to original src
+    if (imageUrl !== src) {
+      if (import.meta.env.DEV) {
+        console.log('🔄 Cloudinary URL failed, falling back to original:', imageUrl, '->', src);
+      }
+      // Force re-render with original src by updating a state
+      setImageError(false);
+      // Use original src directly instead of optimized URL
+      return;
+    }
     setImageError(true);
   };
 
   const imageUrl = getOptimizedUrl(src);
+  
+  // If we have a mapping but previous load failed, use original src
+  const finalImageUrl = imageError && imageUrl !== src ? src : imageUrl;
 
   // Show fallback for broken images
   if (imageError) {
@@ -103,7 +94,7 @@ export function OptimizedImage({
       )}
       
       <img
-        src={imageUrl}
+        src={finalImageUrl}
         alt={alt}
         width={width}
         height={height}
@@ -111,7 +102,6 @@ export function OptimizedImage({
           imageLoaded ? 'opacity-100' : 'opacity-0'
         }`}
         loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "low"}
         decoding="async"
         data-testid={testId}
         onLoad={handleImageLoad}
