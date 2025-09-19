@@ -70,12 +70,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
   
-  // DEVELOPMENT ONLY - Remove in production
-  app.post("/api/dev/upload/image", uploadSingle, async (req, res) => {
-    try {
-      if (!req.file) {
-        return res.status(400).json({ message: "Keine Datei hochgeladen" });
-      }
+  // DEVELOPMENT ONLY - Environment secured
+  if (process.env.NODE_ENV === 'development') {
+    app.post("/api/dev/upload/image", uploadSingle, async (req, res) => {
+      try {
+        if (!req.file) {
+          return res.status(400).json({ message: "Keine Datei hochgeladen" });
+        }
 
       // Convert buffer to stream for Cloudinary upload
       const stream = Readable.from(req.file.buffer);
@@ -109,7 +110,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message: "Fehler beim Hochladen des Bildes" 
       });
     }
-  });
+    });
 
   // Multiple images upload endpoint - DISABLED for security  
   // TODO: Enable with proper authentication in production
@@ -119,8 +120,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  // DEVELOPMENT ONLY - Remove in production
-  app.post("/api/dev/upload/images", uploadMultiple, async (req, res) => {
+    app.post("/api/dev/upload/images", uploadMultiple, async (req, res) => {
     try {
       if (!req.files || !Array.isArray(req.files) || req.files.length === 0) {
         return res.status(400).json({ message: "Keine Dateien hochgeladen" });
@@ -163,7 +163,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message: "Fehler beim Hochladen der Bilder" 
       });
     }
-  });
+    });
+  } // End development-only endpoints
 
   // Get optimized image URL endpoint
   app.post("/api/images/optimize", (req, res) => {

@@ -26,6 +26,7 @@ export function OptimizedImage({
 }: OptimizedImageProps) {
   const [imageError, setImageError] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [currentSrc, setCurrentSrc] = useState<string>('');
 
   // Generate optimized URL using Cloudinary mapping system
   const getOptimizedUrl = (originalSrc: string) => {
@@ -49,13 +50,12 @@ export function OptimizedImage({
 
   const handleImageError = () => {
     // If Cloudinary URL fails, try falling back to original src
-    if (imageUrl !== src) {
+    if (currentSrc !== src) {
       if (import.meta.env.DEV) {
-        console.log('🔄 Cloudinary URL failed, falling back to original:', imageUrl, '->', src);
+        console.log('🔄 Cloudinary URL failed, falling back to original:', currentSrc, '->', src);
       }
-      // Force re-render with original src by updating a state
-      setImageError(false);
-      // Use original src directly instead of optimized URL
+      setCurrentSrc(src);
+      setImageLoaded(false); // Reset loading state for fallback
       return;
     }
     setImageError(true);
@@ -63,8 +63,10 @@ export function OptimizedImage({
 
   const imageUrl = getOptimizedUrl(src);
   
-  // If we have a mapping but previous load failed, use original src
-  const finalImageUrl = imageError && imageUrl !== src ? src : imageUrl;
+  // Initialize currentSrc when imageUrl changes
+  if (currentSrc === '' || currentSrc !== imageUrl) {
+    setCurrentSrc(imageUrl);
+  }
 
   // Show fallback for broken images
   if (imageError) {
@@ -94,7 +96,7 @@ export function OptimizedImage({
       )}
       
       <img
-        src={finalImageUrl}
+        src={currentSrc}
         alt={alt}
         width={width}
         height={height}
