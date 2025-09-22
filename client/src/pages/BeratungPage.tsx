@@ -616,6 +616,7 @@ export default function BeratungPage() {
                     variant={pkg.popular ? "default" : "outline"} 
                     className="w-full mt-6"
                     data-testid={`button-package-${index}`}
+                    aria-label={`${pkg.name} Beratungspaket buchen - ${pkg.price}`}
                   >
                     Paket buchen
                   </Button>

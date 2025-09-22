@@ -279,6 +279,7 @@ export default function ServicesPage() {
                             variant="outline" 
                             className="w-full mt-4"
                             data-testid={`button-request-${service.id}`}
+                            aria-label={`Mehr über ${service.title} - Zur Gartenplanung`}
                           >
                             Mehr zur Gartenplanung
                             <ArrowRight className="w-4 h-4 ml-2" />
@@ -293,6 +294,7 @@ export default function ServicesPage() {
                             e.stopPropagation();
                             console.log(`Request ${service.title} clicked`);
                           }}
+                          aria-label={`${service.title} - Anfrage stellen`}
                         >
                           Anfrage stellen
                           <ArrowRight className="w-4 h-4 ml-2" />
