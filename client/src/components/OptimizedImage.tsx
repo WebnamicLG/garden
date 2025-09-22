@@ -112,7 +112,7 @@ export function OptimizedImage({
         loading={priority ? "eager" : "lazy"}
         fetchPriority={fetchpriority || (priority ? "high" : "auto")}
         sizes={sizes}
-        decoding="async"
+        decoding={priority ? "auto" : "async"}
         data-testid={testId}
         onLoad={handleImageLoad}
         onError={handleImageError}

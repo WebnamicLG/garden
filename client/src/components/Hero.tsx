@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Leaf, Heart, Star } from "lucide-react";
 import { useLocation } from "wouter";
-import { OptimizedImage } from "@/components/OptimizedImage";
 import greenhouseImage from "@assets/generated_images/Greenhouse_interior_hero_image_99425e7f.png";
 
 export default function Hero() {
@@ -10,12 +9,12 @@ export default function Hero() {
   return (
     <section className="relative h-[600px] flex items-center justify-center text-center overflow-hidden" data-testid="section-hero">
       {/* Optimized hero background image for better LCP */}
-      <OptimizedImage 
+      <img 
         src={greenhouseImage}
         alt="Gärtnerei Fritz Gewächshaus"
         className="absolute inset-0 w-full h-full object-cover"
-        priority={true}
-        fetchpriority="high"
+        fetchPriority="high"
+        loading="eager"
         sizes="100vw"
         data-testid="img-hero-background"
       />
