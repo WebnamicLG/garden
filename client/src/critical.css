@@ -1,0 +1,98 @@
+/* Critical CSS for above-the-fold content - inline in HTML to prevent render blocking */
+
+/* Essential CSS variables for immediate rendering */
+:root {
+  --background: 45 20% 96%;
+  --foreground: 150 70% 15%;
+  --primary: 150 60% 25%;
+  --primary-foreground: 45 20% 96%;
+  --font-sans: 'Averia Serif Libre', serif;
+  --radius: .5rem;
+}
+
+.dark {
+  --background: 150 70% 5%;
+  --foreground: 45 20% 96%;
+  --primary: 120 25% 45%;
+  --primary-foreground: 45 20% 96%;
+}
+
+/* Essential base styles for layout */
+* {
+  border-color: hsl(var(--border));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  tab-size: 4;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  line-height: inherit;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* Critical layout utilities for hero section */
+.relative { position: relative; }
+.absolute { position: absolute; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.flex { display: flex; }
+.h-screen { height: 100vh; }
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.text-center { text-align: center; }
+.overflow-hidden { overflow: hidden; }
+.object-cover { object-fit: cover; }
+.text-white { color: rgb(255 255 255); }
+.bg-black\/40 { background-color: rgb(0 0 0 / 0.4); }
+.z-10 { z-index: 10; }
+
+/* Hero section specific heights */
+.h-\[600px\] { height: 600px; }
+
+/* Container and spacing */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.max-w-4xl { max-width: 56rem; }
+
+/* Typography for hero */
+.text-5xl { font-size: 3rem; line-height: 1; }
+.font-bold { font-weight: 700; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+
+/* Loading states */
+.opacity-0 { opacity: 0; }
+.opacity-100 { opacity: 1; }
+.transition-opacity { transition-property: opacity; }
+.duration-300 { transition-duration: 300ms; }
+
+/* Responsive breakpoints for critical content */
+@media (min-width: 768px) {
+  .md\:text-7xl { font-size: 4.5rem; line-height: 1; }
+}
+
+@media (min-width: 640px) {
+  .container { padding-left: 1.5rem; padding-right: 1.5rem; }
+}

@@ -13,10 +13,12 @@ export default function Hero() {
         src={greenhouseImage}
         alt="Gärtnerei Fritz Gewächshaus"
         className="absolute inset-0 w-full h-full object-cover"
-        fetchPriority="high"
         loading="eager"
         sizes="100vw"
         data-testid="img-hero-background"
+        ref={(img) => {
+          if (img) img.setAttribute('fetchpriority', 'high');
+        }}
       />
       {/* Dark overlay for text readability */}
       <div className="absolute inset-0 bg-black/40"></div>
