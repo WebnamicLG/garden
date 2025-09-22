@@ -13,7 +13,7 @@
     <link rel="dns-prefetch" href="//maps.googleapis.com">
     
     <!-- Critical CSS inlined for immediate rendering -->
-    <style>
+    <style id="critical-css">
       /* Critical CSS for above-the-fold content - inline in HTML to prevent render blocking */
       :root {
         --background: 45 20% 96%;
@@ -100,34 +100,9 @@
   <body>
     <div id="root"></div>
     
-    <!-- Async CSS loading script to prevent render blocking -->
-    <script>
-      // Load main CSS bundle asynchronously after critical CSS is applied
-      function loadCSS(href) {
-        var link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = href;
-        link.media = 'print';
-        link.onload = function() { 
-          this.media = 'all'; 
-          // Remove critical CSS duplicate styles after full CSS loads
-          var criticalStyle = document.querySelector('head style');
-          if (criticalStyle) {
-            setTimeout(() => criticalStyle.remove(), 100);
-          }
-        };
-        document.head.appendChild(link);
-      }
-      
-      // Load CSS after DOM is ready
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
-          setTimeout(() => loadCSS('/src/index.css'), 50);
-        });
-      } else {
-        setTimeout(() => loadCSS('/src/index.css'), 50);
-      }
-    </script>
+    <!-- Production-safe async CSS loading -->
+    <link rel="stylesheet" href="/src/index.css" media="print" onload="this.media='all'; setTimeout(() => { var critical = document.getElementById('critical-css'); if (critical) critical.remove(); }, 100);">
+    <noscript><link rel="stylesheet" href="/src/index.css"></noscript>
     
     <script type="module" src="/src/main.tsx"></script>
     
