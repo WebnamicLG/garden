@@ -37,6 +37,7 @@ export default function Footer() {
                 console.log('Footer logo clicked - navigating to home and scrolling to top');
               }}
               data-testid="button-footer-logo"
+              aria-label="Zur Startseite von Gärtnerei Fritz"
             >
               <Leaf className="w-8 h-8" />
               <h3 className="text-2xl font-bold" data-testid="text-footer-logo">
@@ -59,7 +60,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-2" data-testid="text-footer-phone">
                 <Phone className="w-4 h-4" />
-                <a href="tel:+49123456789" className="text-sm hover:underline transition-colors">
+                <a href="tel:+49123456789" className="text-sm hover:underline transition-colors" aria-label="Gärtnerei Fritz anrufen: +49 123 456 789">
                   +49 123 456 789
                 </a>
               </div>
@@ -79,6 +80,7 @@ export default function Footer() {
                   variant="secondary" 
                   size="sm"
                   data-testid="button-footer-contact"
+                  aria-label="Kontaktformular öffnen"
                 >
                   Kontakt
                 </Button>
@@ -91,6 +93,7 @@ export default function Footer() {
                   className="hover:bg-primary-foreground/10"
                   data-testid="button-social-facebook"
                   onClick={() => console.log('Facebook clicked')}
+                  aria-label="Gärtnerei Fritz auf Facebook besuchen"
                 >
                   <Facebook className="w-5 h-5" />
                 </Button>
@@ -100,6 +103,7 @@ export default function Footer() {
                   className="hover:bg-primary-foreground/10"
                   data-testid="button-social-instagram"
                   onClick={() => console.log('Instagram clicked')}
+                  aria-label="Gärtnerei Fritz auf Instagram besuchen"
                 >
                   <Instagram className="w-5 h-5" />
                 </Button>

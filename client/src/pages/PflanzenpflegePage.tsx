@@ -416,7 +416,7 @@ export default function PflanzenpflegePage() {
                     </div>
                     
                     <Link href="/kontakt">
-                      <Button variant="outline" className="w-full" data-testid={`button-request-${index}`}>
+                      <Button variant="outline" className="w-full" data-testid={`button-request-${index}`} aria-label={`${service.title} - Service anfragen`}>
                         Service anfragen
                         <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>
@@ -480,6 +480,7 @@ export default function PflanzenpflegePage() {
                     variant={pkg.popular ? "default" : "outline"} 
                     className="w-full mt-6"
                     data-testid={`button-package-${index}`}
+                    aria-label={`${pkg.name} Pflegepaket wählen - ${pkg.price}`}
                   >
                     Paket wählen
                   </Button>

@@ -39,6 +39,7 @@ export default function Hero() {
               className="bg-primary text-white hover:bg-primary/90"
               data-testid="button-explore-plants"
               onClick={() => setLocation('/pflanzen')}
+              aria-label="Zu unserem Pflanzen-Sortiment wechseln"
             >
               <Leaf className="w-5 h-5 mr-2" />
               Pflanzen entdecken
@@ -49,6 +50,7 @@ export default function Hero() {
               className="bg-primary text-white hover:bg-primary/90"
               data-testid="button-consultation"
               onClick={() => setLocation('/kontakt')}
+              aria-label="Kostenlose Gartenberatung buchen"
             >
               Beratung buchen
             </Button>

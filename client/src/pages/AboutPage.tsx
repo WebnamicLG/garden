@@ -398,7 +398,7 @@ export default function AboutPage() {
                     
                     <div className="flex gap-2">
                       <a href={`tel:${member.phone}`} className="flex-1">
-                        <Button variant="outline" size="sm" className="w-full" data-testid={`button-call-${index}`}>
+                        <Button variant="outline" size="sm" className="w-full" data-testid={`button-call-${index}`} aria-label={`${member.name} anrufen: ${member.phone}`}>
                           <Phone className="w-4 h-4 mr-2" />
                           Anrufen
                         </Button>

@@ -434,7 +434,7 @@ export default function BeratungPage() {
                     </div>
                     
                     <Link href="/kontakt">
-                      <Button variant="outline" className="w-full" data-testid={`button-request-${index}`}>
+                      <Button variant="outline" className="w-full" data-testid={`button-request-${index}`} aria-label={`${service.title} - Beratung anfragen`}>
                         Beratung anfragen
                         <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>

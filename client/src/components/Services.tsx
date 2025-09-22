@@ -99,6 +99,7 @@ export default function Services() {
                         variant="default" 
                         size="sm"
                         data-testid={`button-request-${service.id}`}
+                        aria-label={`Mehr über ${service.title} erfahren`}
                       >
                         Mehr erfahren
                       </Button>

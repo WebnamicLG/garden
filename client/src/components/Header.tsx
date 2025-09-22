@@ -24,6 +24,7 @@ export default function Header() {
                 console.log('Logo clicked - navigating to home and scrolling to top');
               }}
               data-testid="button-logo"
+              aria-label="Zur Startseite von Gärtnerei Fritz"
             >
               <Leaf className="w-8 h-8" />
               <h1 className="text-2xl font-bold" data-testid="text-logo">
@@ -38,7 +39,7 @@ export default function Header() {
                 Pflanzen
               </Link>
               <DropdownMenu>
-                <DropdownMenuTrigger className="flex items-center gap-1 hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="dropdown-services">
+                <DropdownMenuTrigger className="flex items-center gap-1 hover-elevate px-3 py-2 rounded-md hover:underline hover:decoration-secondary hover:decoration-2 hover:underline-offset-4 transition-all" data-testid="dropdown-services" aria-label="Services-Menü öffnen">
                   Services
                   <ChevronDown className="w-4 h-4" />
                 </DropdownMenuTrigger>
@@ -80,13 +81,13 @@ export default function Header() {
           </div>
           
           <div className="flex items-center space-x-4">
-            <a href="tel:+49123456789" className="hidden lg:flex items-center space-x-1 text-sm hover-elevate px-2 py-1 rounded-md transition-all" data-testid="link-phone">
+            <a href="tel:+49123456789" className="hidden lg:flex items-center space-x-1 text-sm hover-elevate px-2 py-1 rounded-md transition-all" data-testid="link-phone" aria-label="Gärtnerei Fritz anrufen: +49 123 456 789">
               <Phone className="w-4 h-4" />
               <span>+49 123 456 789</span>
             </a>
             
             <Link href="/kontakt">
-              <Button variant="secondary" size="sm" data-testid="button-contact">
+              <Button variant="secondary" size="sm" data-testid="button-contact" aria-label="Kostenlose Gartenberatung anfragen">
                 Beratung anfragen
               </Button>
             </Link>
@@ -97,6 +98,8 @@ export default function Header() {
               className="md:hidden" 
               data-testid="button-menu"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? "Menü schließen" : "Menü öffnen"}
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </Button>
