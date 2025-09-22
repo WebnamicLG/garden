@@ -89,9 +89,7 @@
   <body>
     <div id="root"></div>
     
-    <!-- Non-blocking CSS loading for full Tailwind functionality -->
-    <link rel="preload" href="/src/index.css" as="style" onload="this.onload=null;this.rel='stylesheet'; setTimeout(() => { var critical = document.getElementById('critical-css'); if (critical) critical.remove(); }, 100);">
-    <noscript><link rel="stylesheet" href="/src/index.css"></noscript>
+    <!-- CSS loaded dynamically via JavaScript to prevent render blocking -->
     
     <script type="module" src="/src/main.tsx"></script>
     
