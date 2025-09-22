@@ -12,45 +12,33 @@
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
     <link rel="dns-prefetch" href="//maps.googleapis.com">
     
-    <!-- Critical CSS inlined for immediate rendering -->
+    <!-- Minimal Critical CSS for immediate render -->
     <style id="critical-css">
-      /* Critical CSS for above-the-fold content - inline in HTML to prevent render blocking */
-      :root {
-        --background: 45 20% 96%;
-        --foreground: 150 70% 15%;
-        --primary: 150 60% 25%;
-        --primary-foreground: 45 20% 96%;
-        --font-sans: 'Averia Serif Libre', serif;
-        --radius: .5rem;
-      }
-      .dark {
-        --background: 150 70% 5%;
-        --foreground: 45 20% 96%;
-        --primary: 120 25% 45%;
-        --primary-foreground: 45 20% 96%;
-      }
-      * { border-color: hsl(var(--border)); }
+      /* Only essential above-the-fold styles */
       *, *::before, *::after { box-sizing: border-box; }
       html {
         -webkit-text-size-adjust: 100%;
         font-feature-settings: normal;
         font-variation-settings: normal;
         tab-size: 4;
-        font-family: var(--font-sans);
+        font-family: 'Averia Serif Libre', serif;
+        height: 100%;
       }
       body {
         margin: 0;
-        line-height: inherit;
-        background-color: hsl(var(--background));
-        color: hsl(var(--foreground));
+        line-height: 1.6;
+        background-color: hsl(45 20% 96%);
+        color: hsl(150 70% 15%);
+        min-height: 100%;
       }
+      /* Hero section critical layout */
       .relative { position: relative; }
       .absolute { position: absolute; }
       .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
       .flex { display: flex; }
       .h-screen { height: 100vh; }
-      .w-full { width: 100%; }
       .h-full { height: 100%; }
+      .w-full { width: 100%; }
       .items-center { align-items: center; }
       .justify-center { justify-content: center; }
       .text-center { text-align: center; }
@@ -66,6 +54,7 @@
         margin-right: auto;
         padding-left: 1rem;
         padding-right: 1rem;
+        max-width: 1200px;
       }
       .mx-auto { margin-left: auto; margin-right: auto; }
       .px-4 { padding-left: 1rem; padding-right: 1rem; }
@@ -100,7 +89,7 @@
   <body>
     <div id="root"></div>
     
-    <!-- Production-safe async CSS loading -->
+    <!-- Non-blocking CSS loading for full Tailwind functionality -->
     <link rel="preload" href="/src/index.css" as="style" onload="this.onload=null;this.rel='stylesheet'; setTimeout(() => { var critical = document.getElementById('critical-css'); if (critical) critical.remove(); }, 100);">
     <noscript><link rel="stylesheet" href="/src/index.css"></noscript>
     
