@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { getCloudinaryUrl, isCloudinaryAvailable } from '@/lib/cloudinary-assets';
 
 interface OptimizedImageProps {
@@ -8,6 +8,8 @@ interface OptimizedImageProps {
   height?: number;
   className?: string;
   priority?: boolean;
+  fetchpriority?: 'high' | 'low' | 'auto';
+  sizes?: string;
   'data-testid'?: string;
   crop?: string;
   quality?: string;
@@ -20,6 +22,8 @@ export function OptimizedImage({
   height, 
   className = "",
   priority = false,
+  fetchpriority,
+  sizes,
   crop = 'auto',
   quality = 'auto',
   'data-testid': testId 
@@ -63,10 +67,12 @@ export function OptimizedImage({
 
   const imageUrl = getOptimizedUrl(src);
   
-  // Initialize currentSrc when imageUrl changes
-  if (currentSrc === '' || currentSrc !== imageUrl) {
+  // Initialize currentSrc safely in useEffect to avoid render loops
+  useEffect(() => {
     setCurrentSrc(imageUrl);
-  }
+    setImageError(false);
+    setImageLoaded(false);
+  }, [imageUrl]);
 
   // Show fallback for broken images
   if (imageError) {
@@ -104,6 +110,8 @@ export function OptimizedImage({
           imageLoaded ? 'opacity-100' : 'opacity-0'
         }`}
         loading={priority ? "eager" : "lazy"}
+        fetchPriority={fetchpriority || (priority ? "high" : "auto")}
+        sizes={sizes}
         decoding="async"
         data-testid={testId}
         onLoad={handleImageLoad}

@@ -15,6 +15,8 @@ export default function Hero() {
         alt="Gärtnerei Fritz Gewächshaus"
         className="absolute inset-0 w-full h-full object-cover"
         priority={true}
+        fetchpriority="high"
+        sizes="100vw"
         data-testid="img-hero-background"
       />
       {/* Dark overlay for text readability */}
