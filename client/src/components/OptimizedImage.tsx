@@ -8,7 +8,7 @@ interface OptimizedImageProps {
   height?: number;
   className?: string;
   priority?: boolean;
-  fetchpriority?: 'high' | 'low' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
   sizes?: string;
   'data-testid'?: string;
   crop?: string;
@@ -22,7 +22,7 @@ export function OptimizedImage({
   height, 
   className = "",
   priority = false,
-  fetchpriority,
+  fetchPriority,
   sizes,
   crop = 'auto',
   quality = 'auto',
@@ -110,7 +110,11 @@ export function OptimizedImage({
           imageLoaded ? 'opacity-100' : 'opacity-0'
         }`}
         loading={priority ? "eager" : "lazy"}
-        fetchPriority={fetchpriority || (priority ? "high" : "auto")}
+        ref={(img) => {
+          if (img) {
+            img.setAttribute('fetchpriority', fetchPriority || (priority ? "high" : "auto"));
+          }
+        }}
         sizes={sizes}
         decoding={priority ? "auto" : "async"}
         data-testid={testId}
