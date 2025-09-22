@@ -1,20 +1,25 @@
 import { Button } from "@/components/ui/button";
 import { Leaf, Heart, Star } from "lucide-react";
 import { useLocation } from "wouter";
+import { OptimizedImage } from "@/components/OptimizedImage";
 import greenhouseImage from "@assets/generated_images/Greenhouse_interior_hero_image_99425e7f.png";
 
 export default function Hero() {
   const [, setLocation] = useLocation();
 
   return (
-    <section 
-      className="relative h-[600px] flex items-center justify-center text-center bg-cover bg-center"
-      style={{
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${greenhouseImage})`
-      }}
-      data-testid="section-hero"
-    >
-      <div className="container mx-auto px-4 text-white">
+    <section className="relative h-[600px] flex items-center justify-center text-center overflow-hidden" data-testid="section-hero">
+      {/* Optimized hero background image for better LCP */}
+      <OptimizedImage 
+        src={greenhouseImage}
+        alt="Gärtnerei Fritz Gewächshaus"
+        className="absolute inset-0 w-full h-full object-cover"
+        priority={true}
+        data-testid="img-hero-background"
+      />
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 bg-black/40"></div>
+      <div className="container mx-auto px-4 text-white relative z-10">
         <div className="max-w-4xl mx-auto">
           <h1 className="text-5xl md:text-7xl font-bold mb-6" data-testid="text-hero-title">
             Willkommen bei Gärtnerei Fritz

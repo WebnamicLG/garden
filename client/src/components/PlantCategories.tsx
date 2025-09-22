@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
+import { OptimizedImage } from "@/components/OptimizedImage";
 
 import flowersImage from "@assets/generated_images/Colorful_flower_display_9f95a12a.png";
 import herbsImage from "@assets/generated_images/Fresh_herb_garden_display_0c45df1b.png";
@@ -61,9 +62,11 @@ export default function PlantCategories() {
               onClick={() => console.log(`${category.title} category clicked`)}
             >
               <div className="relative overflow-hidden rounded-t-md">
-                <img 
+                <OptimizedImage 
                   src={category.image} 
                   alt={category.title}
+                  width={300}
+                  height={192}
                   className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                   data-testid={`img-category-${category.id}`}
                 />
